@@ -29,10 +29,11 @@
    "img": "buy/jersey_pudding.jpg",
    "ic": "🍮",
    "desc": "진한 저지 우유 푸딩 위에 크림을 얹은 2층 푸딩 · \"단 우유를 그대로 굳힌 맛, 거의 마시는 푸딩\"이라는 후기가 많음 · 일본 우유 푸딩 판매 1위",
-   "where": "영상 속 정확한 제품명은 기사·후기에서 찾지 못해 일본 편의점 우유 푸딩 1위 제품으로 대신 넣음 · 로손 · 패밀리마트 · 세븐 디저트 냉장 칸 · 115g",
+   "where": "영상 속 정확한 제품명은 기사·후기에서 찾지 못해 일본 편의점 우유 푸딩 1위 제품으로 대신 넣음 · 로손 · 패밀리마트 · 세븐 디저트 냉장 칸 (로손 추천 후기 60여 건) · 115g",
    "price": "약 199엔",
    "src": [
     "https://mognavi.jp/product/1707",
+    "https://blog.naver.com/bbangchini/223859280063",
     "https://v.daum.net/v/20250213043028758",
     "https://www.insight.co.kr/news/567005"
    ]
@@ -471,6 +472,359 @@
     "https://macaro-ni.jp/131023",
     "https://blog.naver.com/1023cdh/224493797044",
     "https://soranews24.com/2023/09/04/dont-forget-that-the-best-convenience-store-in-northern-japan-has-branches-farther-south-too/"
+   ]
+  },
+  {
+   "key": "se_daigaku_imo",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "카릿토 다이가쿠이모 (냉동 고구마 맛탕)",
+   "ja": "セブンプレミアム カリッと大学いも",
+   "img": "buy/se_daigaku_imo.jpg",
+   "ic": "🛍️",
+   "desc": "겉 설탕 코팅은 바삭, 속은 촉촉 · \"고구마 탕후루\" · 2026년 한국 후기에서 세븐 1순위로 가장 많이 나옴",
+   "where": "냉동식품 냉동고 · 상온 10분 뒤 먹기 · 인기라 품절인 매장도",
+   "price": "税込 약 213~235엔",
+   "src": [
+    "https://blog.naver.com/calmnote4/224482358888",
+    "https://blog.naver.com/eoeoea/224491079665",
+    "https://blog.naver.com/yayogakk/224484024242",
+    "https://mognavi.jp/product/625097"
+   ]
+  },
+  {
+   "key": "se_brulee",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "오하요 브륄레 (컵 아이스)",
+   "ja": "オハヨー BRULEE",
+   "img": "buy/se_brulee.jpg",
+   "ic": "🛍️",
+   "desc": "바닐라 아이스 위에 크렘브륄레처럼 그을린 캐러멜 층 · 숟가락으로 톡 깨 먹는 재미 · 너무 달다는 평도 조금",
+   "where": "아이스 냉동고 · 로손 · 패밀리마트에도 · 상온 3~5분 뒤",
+   "price": "税込 약 419~430엔",
+   "src": [
+    "https://blog.naver.com/algl1121/224390274319",
+    "https://blog.naver.com/kimkiyee1109/224477218399",
+    "https://mognavi.jp/product/28578"
+   ]
+  },
+  {
+   "key": "se_tamago_sando",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "THE 타마고산도",
+   "ja": "こだわりTHEたまごサンド",
+   "img": "buy/se_tamago_sando.jpg",
+   "ic": "🛍️",
+   "desc": "테두리 없는 식빵에 마요 맛 진한 계란 샐러드가 꽉 · 3사 중 \"고소하고 진한 맛\"은 세븐이라는 평 · 아침 1순위",
+   "where": "냉장 샌드위치 코너 · 홋카이도 판매 확인",
+   "price": "税込 300엔",
+   "src": [
+    "https://blog.naver.com/daunism96/224485382273",
+    "https://blog.naver.com/tiredpuppy101/224406426784",
+    "https://blog.naver.com/bbangchini/223859280063",
+    "https://www.aol.com/8-must-try-foods-7-120100035.html"
+   ]
+  },
+  {
+   "key": "se_smoothie",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "세븐카페 스무디",
+   "ja": "セブンカフェ スムージー",
+   "img": "buy/se_smoothie.jpg",
+   "ic": "🛍️",
+   "desc": "냉동 과일 컵을 사서 매장 머신에 넣으면 바로 갈아 줌 · 진짜 과일 식감 · 추성훈이 소개한 그 스무디",
+   "where": "냉동고에서 컵 → 계산 → 계산대 근처 머신 · 없는 매장도 · 12/1부터 치이카와 콜라보 맛",
+   "price": "税込 약 352~420엔",
+   "src": [
+    "https://blog.naver.com/gggreung/224474523624",
+    "https://blog.naver.com/2jun22/224478184271",
+    "https://blog.naver.com/babygrooot/224459965013"
+   ]
+  },
+  {
+   "key": "se_mouko_tanmen",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "몽고탄멘 나카모토 컵라면",
+   "ja": "蒙古タンメン中本 辛旨味噌",
+   "img": "buy/se_mouko_tanmen.jpg",
+   "ic": "🛍️",
+   "desc": "도쿄 유명 라멘집 맛 매운 미소 컵라면 · 큼직한 두부 · 한국인 입맛 · 야식 · 해장용 · 쟁여 간다는 후기 많음",
+   "where": "컵라면 진열대 · 세븐에만 · 별첨 오일 넣으면 꽤 매움",
+   "price": "税込 259엔",
+   "src": [
+    "https://blog.naver.com/hellososoyam/224344331437",
+    "https://blog.naver.com/gggreung/224474523624",
+    "https://blog.naver.com/bingre8/224488096143",
+    "https://mognavi.jp/product/2816"
+   ]
+  },
+  {
+   "key": "se_oden",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "세븐 오뎅 (무 · 달걀)",
+   "ja": "おでん（味しみ大根 ほか）",
+   "img": "buy/se_oden.jpg",
+   "ic": "🛍️",
+   "desc": "계산대 옆 냄비에서 골라 담는 오뎅 · 국물 밴 무와 달걀 추천 · 3사 중 세븐이 종류 최다 · 추운 밤 숙소 가는 길에",
+   "where": "계산대 옆 오뎅 냄비 (겨울) · 직접 담거나 직원에게 말하기 · 없는 매장도",
+   "price": "税込 약 121~211엔 (무 131엔)",
+   "src": [
+    "https://blog.naver.com/chung_arang_/224479406943",
+    "https://blog.naver.com/choonbao/224431853910",
+    "https://blog.naver.com/alfmr2111/224482969911",
+    "https://blog.naver.com/jamarto/224475845741"
+   ]
+  },
+  {
+   "key": "se_onigiri_mentai",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "명란 오니기리",
+   "ja": "手巻おにぎり 具たっぷり辛子明太子",
+   "img": "buy/se_onigiri_mentai.jpg",
+   "ic": "🛍️",
+   "desc": "매콤한 명란이 넉넉한 손말이 삼각김밥 · 김이 따로 포장돼 바삭 · 세븐은 속재료 많은 오니기리로 유명",
+   "where": "냉장 오니기리 코너 · 포장 번호 순서대로 뜯기",
+   "price": "税込 214엔",
+   "src": [
+    "https://blog.naver.com/bock87/224477531112",
+    "https://blog.naver.com/enshu1209/224404067233",
+    "https://blog.naver.com/cheumland/224415216268",
+    "https://blog.naver.com/dmswl9826/224497777852"
+   ]
+  },
+  {
+   "key": "se_nikuman",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "니쿠만 (고기 호빵)",
+   "ja": "ほかほかごろっと肉まん",
+   "img": "buy/se_nikuman.jpg",
+   "ic": "🛍️",
+   "desc": "큼직한 고기 소 겨울 호빵 · 일본 설문에서 세븐 호빵 1위",
+   "where": "계산대 옆 찜기 (겨울) · \"니쿠만 쿠다사이\" · 육가공품이라 한국 반입 ✗",
+   "price": "税込 168엔",
+   "src": [
+    "https://blog.naver.com/smaaash/224468228597",
+    "https://blog.naver.com/ib_non/224463093582",
+    "https://blog.naver.com/lee33788/224493215706",
+    "https://news.allabout.co.jp/articles/o/33254/"
+   ]
+  },
+  {
+   "key": "se_waffle_cone",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "킨노 아이스 와플콘 바닐라",
+   "ja": "金のアイス ワッフルコーン マダガスカルバニラ",
+   "img": "buy/se_waffle_cone.jpg",
+   "ic": "🛍️",
+   "desc": "세븐 고급 PB 콘 아이스 · 바닐라빈 박힌 진한 바닐라가 콘 끝까지 · 와플콘이 바삭",
+   "where": "아이스 냉동고 · 금색 · 검정 포장",
+   "price": "税込 386엔",
+   "src": [
+    "https://blog.naver.com/algl1121/224390274319",
+    "https://blog.naver.com/trip_unni/224497223378",
+    "https://mognavi.jp/product/713891"
+   ]
+  },
+  {
+   "key": "se_nanachiki",
+   "list": "cv",
+   "grp": "🟢 세븐일레븐",
+   "pick": false,
+   "name": "나나치키",
+   "ja": "ななチキ",
+   "img": "buy/se_nanachiki.jpg",
+   "ic": "🛍️",
+   "desc": "뼈 없는 닭다리살을 바삭하게 · 후추 향 살짝 · 맥주 안주",
+   "where": "계산대 핫스낵 케이스 · \"나나치키 쿠다사이\" · からあげ棒도 인기",
+   "price": "税込 251엔",
+   "src": [
+    "https://blog.naver.com/joingoki/224484719872",
+    "https://blog.naver.com/travelnest/224483731328",
+    "https://mognavi.jp/product/134817"
+   ]
+  },
+  {
+   "key": "la_mochipuyo",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "모찌뿌요",
+   "ja": "もちぷよ（北海道産生クリーム入りミルククリーム）",
+   "img": "buy/la_mochipuyo.jpg",
+   "ic": "🛍️",
+   "desc": "말랑 쫀득한 반죽 안에 홋카이도 생크림 밀크크림 가득 · 느끼하지 않은 우유 맛 · 로손에서 가장 많이 추천됨",
+   "where": "냉장 디저트 Uchi Café 코너 · 저녁엔 비어 있을 때가 많아 아침이 유리 · 생초코 맛도",
+   "price": "税込 127엔",
+   "src": [
+    "https://blog.naver.com/copy_b/224485687300",
+    "https://blog.naver.com/nureemom_1202/224292338761",
+    "https://blog.naver.com/shj1467/224493546410",
+    "https://blog.naver.com/amy20_20/224233470886"
+   ]
+  },
+  {
+   "key": "la_karaagekun",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "가라아게쿤",
+   "ja": "からあげクン レギュラー",
+   "img": "buy/la_karaagekun.jpg",
+   "ic": "🛍️",
+   "desc": "한입 닭튀김 5개 · 짭짤하고 육즙 많아 식어도 맛있음 · 맥주 안주 최고 · 레드 · 홋카이도 치즈 맛도",
+   "where": "계산대 핫스낵 케이스 · \"가라아게쿤 레귤러 쿠다사이\"",
+   "price": "税込 288엔",
+   "src": [
+    "https://blog.naver.com/3ksj0417/223231851409",
+    "https://blog.naver.com/amy20_20/224233470886",
+    "https://blog.naver.com/bock87/224477531112",
+    "https://mognavi.jp/product/112271"
+   ]
+  },
+  {
+   "key": "la_mochi_roll",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "모찌롤",
+   "ja": "もち食感ロール（北海道産生クリーム入り）",
+   "img": "buy/la_mochi_roll.jpg",
+   "ic": "🛍️",
+   "desc": "떡 같은 쫀득한 시트로 홋카이도 생크림을 감싼 미니 롤 6개 · 둘이 나눠 먹기 좋음",
+   "where": "냉장 디저트 Uchi Café 코너 · 말차 · 초코 변형도",
+   "price": "税込 354엔 (6개입)",
+   "src": [
+    "https://blog.naver.com/tdx1616/224483126483",
+    "https://blog.naver.com/yeonwoo_trip/224458463165",
+    "https://blog.naver.com/1023cdh/224486374880",
+    "https://blog.naver.com/alfmr2111/224482969911"
+   ]
+  },
+  {
+   "key": "la_premium_roll",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "프리미엄 롤케이크",
+   "ja": "Uchi Café プレミアムロールケーキ",
+   "img": "buy/la_premium_roll.jpg",
+   "ic": "🛍️",
+   "desc": "부드러운 시트 가운데 홋카이도 생크림 듬뿍 · 숟가락으로 떠먹는 로손 디저트의 기본 · 일본 후기 수 로손 디저트 최다",
+   "where": "냉장 디저트 Uchi Café 코너 · 11월 증량 행사판일 수도",
+   "price": "税込 214엔",
+   "src": [
+    "https://blog.naver.com/yuramgo/224469684287",
+    "https://blog.naver.com/bock87/224477531112",
+    "https://blog.naver.com/white0_0dandelion/224430593596",
+    "https://mognavi.jp/product/107900"
+   ]
+  },
+  {
+   "key": "la_doramocchi",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "도라못치",
+   "ja": "どらもっち あんこ＆ホイップ",
+   "img": "buy/la_doramocchi.jpg",
+   "ic": "🛍️",
+   "desc": "쫀득한 도라야키 반죽에 팥앙금 + 생크림 · 단맛이 깔끔해 커피 · 녹차와 잘 맞음",
+   "where": "냉장 디저트 Uchi Café 코너 · 한정 맛이 수시로 바뀜",
+   "price": "税込 214엔",
+   "src": [
+    "https://blog.naver.com/neulbom_eonni/224472360379",
+    "https://blog.naver.com/nolja8279/224419150419",
+    "https://mognavi.jp/product/137107"
+   ]
+  },
+  {
+   "key": "la_taiyaki",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "흰 붕어빵 (모찌 붕어빵)",
+   "ja": "もっちりとした白いたい焼き 北海道産生クリーム入りカスタード",
+   "img": "buy/la_taiyaki.jpg",
+   "ic": "🛍️",
+   "desc": "쫀득한 흰 반죽에 홋카이도 생크림 커스터드 · 차갑게 먹는 붕어빵 · \"웬만한 빵집보다 맛있다\"",
+   "where": "냉장 디저트 코너",
+   "price": "税込 189엔",
+   "src": [
+    "https://blog.naver.com/psm_1230/224469897300",
+    "https://blog.naver.com/shj1467/224493546410",
+    "https://mognavi.jp/product/140636"
+   ]
+  },
+  {
+   "key": "la_baschee",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "바스치 (바스크 치즈케이크)",
+   "ja": "Uchi Café バスチー",
+   "img": "buy/la_baschee.jpg",
+   "ic": "🛍️",
+   "desc": "겉은 캐러멜처럼 진하게 구워지고 속은 촉촉 · 출시 3일 만에 100만 개 · 로손 정번 스위츠 2위",
+   "where": "냉장 디저트 Uchi Café 코너 · 인기라 없는 날도",
+   "price": "税込 324엔 (증량판)",
+   "src": [
+    "https://blog.naver.com/neulbom_eonni/224472360379",
+    "https://blog.naver.com/starliketokyo/224496029872",
+    "https://blog.naver.com/yuramgo/224469684287",
+    "https://mognavi.jp/product/137175"
+   ]
+  },
+  {
+   "key": "la_tamago_sando",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "로손 계란 샌드위치",
+   "ja": "こだわりたまごサンド",
+   "img": "buy/la_tamago_sando.jpg",
+   "ic": "🛍️",
+   "desc": "크리미한 계란 샐러드 샌드 · \"로손은 에그샌드를 잘한다\"는 평과 \"속이 부실하다\"는 평이 갈림",
+   "where": "냉장 샌드위치 코너",
+   "price": "税込 297엔",
+   "src": [
+    "https://blog.naver.com/cwc0564/224492797981",
+    "https://blog.naver.com/starkidd/224473524724",
+    "https://blog.naver.com/junwu07/224478355054"
+   ]
+  },
+  {
+   "key": "la_lchiki",
+   "list": "cv",
+   "grp": "🔵 로손",
+   "pick": false,
+   "name": "L치키",
+   "ja": "Lチキ レギュラー",
+   "img": "buy/la_lchiki.jpg",
+   "ic": "🛍️",
+   "desc": "뼈 없는 통살 치킨 패티 · 가라아게쿤보다 한 덩어리로 묵직하게",
+   "where": "계산대 핫스낵 케이스 · \"에루치키 쿠다사이\" · 매운 레드도",
+   "price": "税込 248엔",
+   "src": [
+    "https://blog.naver.com/junwu07/224478355054",
+    "https://blog.naver.com/monkeeper/224406352727",
+    "https://mognavi.jp/product/83939"
    ]
   }
  ]

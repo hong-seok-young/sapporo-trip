@@ -1,0 +1,38 @@
+{
+ "groups": {
+  "cv": ["📺 박진영 픽", "🙋 같이 고른 것", "🟢 세븐일레븐", "🔵 로손", "🟣 패밀리마트", "🟠 세이코마트"],
+  "dk": ["🙋 같이 고른 것", "🍫 과자·간식", "💊 의약품", "🧴 화장품", "🧺 생활용품", "🥃 술", "📦 기타"]
+ },
+ "items": [
+  {"key":"jersey","list":"cv","grp":"📺 박진영 픽","pick":true,
+   "name":"오하요 저지 우유 푸딩","ja":"オハヨー ジャージー牛乳プリン","img":"buy/jersey_pudding.jpg","ic":"🍮",
+   "desc":"진한 저지 우유 푸딩 위에 크림을 얹은 2층 푸딩 · \"단 우유를 그대로 굳힌 맛, 거의 마시는 푸딩\"이라는 후기가 많음 · 일본 우유 푸딩 판매 1위",
+   "where":"영상 속 정확한 제품명은 기사·후기에서 찾지 못해 일본 편의점 우유 푸딩 1위 제품으로 대신 넣음 · 로손 · 패밀리마트 · 세븐 디저트 냉장 칸 · 115g",
+   "price":"약 199엔",
+   "src":["https://mognavi.jp/product/1707","https://v.daum.net/v/20250213043028758","https://www.insight.co.kr/news/567005"]},
+  {"key":"aisunomi","list":"cv","grp":"📺 박진영 픽","pick":true,
+   "name":"아이스노미 카페오레","ja":"江崎グリコ アイスの実 とろけるカフェオレ","img":"buy/aisunomi_cafeole.jpg","ic":"🍦",
+   "desc":"한 입 크기 공 모양 아이스 12알 · 겉은 사각하고 속은 부드러운 2층 · 홋카이도 생크림과 킬리만자로 커피",
+   "where":"영상 속 제품명은 확인 불가라 편의점에서 가장 찾기 쉬운 카페오레 아이스로 대신 · 아이스 냉동고 · 없으면 ドトール カフェオレアイスバー나 オハヨー 牛乳屋さんがつくったカフェオレソフト",
+   "price":"",
+   "src":["https://mognavi.jp/product/1237889","https://mognavi.jp/tag/cafeaulait_flavor/ranking/icecream"]},
+  {"key":"mochimuni","list":"cv","grp":"📺 박진영 픽","pick":true,
+   "name":"모치무니 슈 (밀크 크림)","ja":"ファミマルSweets もちむにシュー ミルククリーム","img":"buy/mochimuni.jpg","ic":"🥯",
+   "desc":"쫀득한 \"모치무니\" 슈 껍질 안에 우유 크림 · 박진영이 \"102점, JYP로 캐스팅해야 한다\"고 한 슈 · 껍질이 질기다는 후기도 있음",
+   "where":"패밀리마트에만 · 디저트 냉장 칸 · 2026-05 출시 상품이라 매장에 없을 수도",
+   "price":"税込 213엔",
+   "src":["https://mognavi.jp/product/1269239","https://www.osen.co.kr/article/G1112853170"]},
+  {"key":"sakusaku","list":"cv","grp":"🙋 같이 고른 것","pick":true,
+   "name":"사쿠사쿠판다 (밀크)","ja":"カバヤ さくさくぱんだ ミルク","img":"buy/sakusaku_panda.jpg","ic":"🐼",
+   "desc":"판다 얼굴 초콜릿 비스킷 · 표정 70가지 · 2026-09 리뉴얼로 쌀가루 비스킷이 되어 더 가볍게 바삭 · 예전 맛이 낫다는 후기도 있음",
+   "where":"편의점 과자 칸 (로손 · 세븐에서 많이 삼) · 없으면 돈키 과자 코너나 사츠도라 같은 드럭스토어 · 2026-10-06부터 슈퍼 · 드럭스토어에도",
+   "price":"",
+   "src":["https://mognavi.jp/product/1359634"]},
+  {"key":"mintia","list":"dk","grp":"🙋 같이 고른 것","pick":true,
+   "name":"민티아 망고 (마루데 토롯토 망고)","ja":"ミンティア まるでとろっとマンゴー","img":"buy/mintia_mango.jpg","ic":"🥭",
+   "desc":"망고 과즙 파우더 · 잘 익은 망고 같은 진한 단맛과 열대 향 · 민티아 첫 \"과일 식감\" 시리즈 · 50알",
+   "where":"돈키 계산대 앞 민트 · 껌 코너 · 2026-09-07 출시 · 세븐일레븐에도 많음",
+   "price":"",
+   "src":["https://mognavi.jp/product/1328876"]}
+ ]
+}

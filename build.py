@@ -1100,46 +1100,49 @@ SHOP_TAX_TEXT=('<h3 class="sec">💴 면세 = 2026-11-01부터 환급 방식</h3
  +'<h3 class="sec">🇰🇷 한국 입국 한도 (1인)</h3><div class="shi"><div class="shw">총 <b>US$800</b> · 술 <b>2병(합 2L · $400↓)</b> · 담배 200개비 · 향수 100mL · 초과분 자진신고 시 세금 30% 감면</div></div>')
 
 
-# ───────────── 살 것 (쇼핑 › 편의점 · 돈키호테) ─────────────
-# 체크 · 직접 추가 · 삭제는 폰에서 → 찜과 같은 ntfy 채널(v:2)로 둘이 같이 보임
-# 직접 추가한 항목을 여기 카드로 옮겼으면 마지막 칸(from)에 그 항목 id를 적어 폰 쪽 중복을 숨김
-BUY_LISTS=[('cv','🏪 편의점','편의점 살 것','예: 호로요이 · 가라아게군'),('dk','🛒 돈키호테','돈키호테 살 것','예: 킷캣 홋카이도 한정')]
-# (key, 목록, 이름, 일본어 상품명, 사진(로컬)|None, 아이콘, 설명, 어디서, [from])
-BUY=[
- ('pudding','cv','우유 푸딩 · 박진영 픽','牛乳プリン · ミルクプリン',None,'🍮',
-  '추성훈 유튜브(2026-08 · 미야코지마)에서 박진영이 먹자마자 "이거다, 우유의 고소한 맛을 엄청나게 키웠다"고 한 푸딩',
-  '편의점 디저트 냉장 칸 · 같이 산 모치무니 슈가 패밀리마트 전용이라 패밀리마트로 추정 · 영상 속 정확한 제품명은 아직 확인 못 함',[]),
- ('cafeole','cv','카페오레 아이스크림 · 박진영 픽','カフェオレ アイス',None,'🍦',
-  '같은 영상에서 "카페오레 좋아하는데 평소엔 블랙커피만 마신다"며 먹은 아이스',
-  '편의점 아이스 냉동고 · カフェオレ 라벨 찾기 · 영상 속 정확한 제품명은 아직 확인 못 함',[]),
- ('mochimuni','cv','모치무니 슈 (밀크 크림)','ファミマルSweets もちむにシュー ミルククリーム','buy/mochimuni.jpg','🥯',
-  '쫀득한 "모치무니" 슈 껍질 안에 우유 크림 · 같은 영상에서 박진영이 "102점, JYP로 캐스팅해야 한다"고 한 슈',
-  '패밀리마트에만 · 디저트 냉장 칸 · 税込 213엔 · 2026-05 출시 상품이라 매장에 없을 수도',[]),
- ('sakusaku','cv','사쿠사쿠판다 (밀크)','カバヤ さくさくぱんだ ミルク','buy/sakusaku_panda.jpg','🐼',
-  '판다 얼굴 초콜릿 비스킷 · 표정 70가지 · 2026-09 리뉴얼로 쌀가루 비스킷이 되어 더 가볍게 바삭',
-  '편의점 과자 칸 (로손·세븐에서 많이 삼) · 없으면 돈키 과자 코너나 사츠도라 같은 드럭스토어 · 2026-10-06부터 슈퍼·드럭스토어에도',[]),
- ('mintia','dk','민티아 망고 (마루데 토롯토 망고)','ミンティア まるでとろっとマンゴー','buy/mintia_mango.jpg','🥭',
-  '망고 과즙 파우더 · 잘 익은 망고 같은 진한 단맛과 열대 향 · 민티아 첫 "과일 식감" 시리즈 · 50알',
-  '돈키 계산대 앞 민트·껌 코너 · 2026-09-07 출시 · 세븐일레븐에도 많음',[]),
-]
+# ───────────── 살 것 (쇼핑 › 편의점 · 돈키호테) · 데이터는 buy.json ─────────────
+# 위: 살 것 목록 (pick=true 항목 + 추천에서 담은 것 + 폰에서 직접 추가) · 체크 · 추가 · 지우기는 찜과 같은 ntfy 채널(v:2)로 둘이 같이 보임
+# 아래: 후기로 고른 추천 (광고 · 협찬 글 제외) · 담기 → 위 목록으로
+# 폰에서 직접 추가한 항목을 카드로 옮겼으면 그 항목 id를 from에 적어 폰 쪽 중복을 숨김
+BUYD=json.load(open(os.path.join(OUT,'buy.json'),encoding='utf-8'))
+BUY=BUYD['items']
+BUY_LISTS=[('cv','편의점 살 것','예: 호로요이 · 가라아게군'),('dk','돈키호테 살 것','예: 킷캣 홋카이도 한정')]
+def _src_links(src):
+    return ''.join(f'<a class="lk" href="{esc(u)}" target="_blank" rel="noopener">출처{"①②③④⑤"[i]}</a>' for i,u in enumerate(src[:5]))
+def _pic(b): return f'<img src="{esc(b["img"])}" loading="lazy" alt="">' if b.get('img') else f'<span>{b.get("ic","🛍️")}</span>'
 def buy_html(lid):
-    _,_,title,ph=[x for x in BUY_LISTS if x[0]==lid][0]
+    _,title,ph=[x for x in BUY_LISTS if x[0]==lid][0]
+    its=[b for b in BUY if b['list']==lid]
     lis=[]
-    for key,l,n,ja,img,ic,d,w,frm in BUY:
-        if l!=lid: continue
-        pic=f'<img src="{esc(img)}" loading="lazy" alt="">' if img else f'<span>{ic}</span>'
-        lis.append(f'<li class="bi" data-id="k:{key}" data-from="{esc(",".join(frm))}"><input type="checkbox" aria-label="샀음"><div class="bim">{pic}</div>'
-                   f'<div class="bt"><b>{esc(n)}</b><span class="ja">{esc(ja)}</span><span class="bd">{esc(d)}</span><span class="bw">📍 {esc(w)}</span></div>'
-                   f'<button class="bx" type="button" aria-label="지우기">✕</button></li>')
+    for b in its:
+        sub=' · '.join(x for x in [b['ja'],b.get('price','')] if x)
+        lis.append(f'<li class="bi" data-id="k:{b["key"]}" data-pick="{1 if b.get("pick") else 0}" data-from="{esc(",".join(b.get("from",[])))}" hidden><input type="checkbox" aria-label="샀음"><div class="bim">{_pic(b)}</div>'
+                   f'<div class="bt" data-go="{b["key"]}"><b>{esc(b["name"])}</b><span class="ja">{esc(sub)}</span><span class="bw">{esc(b["grp"])} · 설명 보기 ›</span></div>'
+                   f'<button class="bx" type="button" aria-label="목록에서 빼기">✕</button></li>')
+    rec=[]
+    grps=[g for g in BUYD['groups'][lid] if any(b['grp']==g for b in its)]
+    if len(grps)>1: rec.append('<div class="bjump">'+''.join(f'<button type="button" data-bj="{lid}{i}">{esc(g)}</button>' for i,g in enumerate(grps))+'</div>')
+    for gi,g in enumerate(grps):
+        rec.append(f'<h4 class="bgh" id="bg-{lid}{gi}">{esc(g)}</h4><div class="rcl">')
+        for b in [x for x in its if x['grp']==g]:
+            meta=' · '.join(x for x in [b.get('price','')] if x)
+            rec.append(f'<div class="rc" id="rc-{b["key"]}" data-id="k:{b["key"]}"><div class="bim">{_pic(b)}</div><div class="bt"><b>{esc(b["name"])}</b><span class="ja">{esc(b["ja"])}{(" · "+esc(meta)) if meta else ""}</span>'
+                       f'<span class="bd">{esc(b["desc"])}</span><span class="bw">📍 {esc(b["where"])}</span><span class="bs">{_src_links(b.get("src",[]))}</span></div>'
+                       f'<button class="bput" type="button">담기</button></div>')
+        rec.append('</div>')
     return (f'<h3 class="sec">{esc(title)}</h3>'
-            '<p class="hint">체크 · 추가 · 지우기는 <b>둘이 같이 보임</b> · 이름만 적어 두면 Claude가 찾아서 사진 · 설명 · 파는 곳을 채워 줌</p>'
+            '<p class="hint">체크 · 추가 · 빼기는 <b>둘이 같이 보임</b> · 이름만 적어 두면 Claude가 찾아서 사진 · 설명 · 파는 곳을 채워 줌</p>'
             f'<div class="bprog" data-bp="{lid}"></div>'
             f'<ul class="buyl" data-bl="{lid}">{"".join(lis)}</ul>'
             f'<form class="badd" data-bl="{lid}"><input maxlength="40" enterkeyhint="done" autocomplete="off" placeholder="살 것 직접 추가 ({esc(ph)})"><button type="submit">추가</button></form>'
-            f'<button class="brs" type="button" data-br="{lid}" hidden></button>')
-_bk=[b[0] for b in BUY]
-if len(_bk)!=len(set(_bk)) or any(b[1] not in ('cv','dk') or (b[4] and not os.path.exists(os.path.join(OUT,b[4]))) for b in BUY): raise SystemExit('BUY 검사 실패 · 키 중복 / 목록 / 사진 파일')
-print(f'BUY 검사 통과 · {len(BUY)}개 · 사진 {sum(1 for b in BUY if b[4])}장')
+            f'<button class="brs" type="button" data-br="{lid}" hidden></button>'
+            '<h3 class="sec">👍 후기로 고른 추천</h3>'
+            '<p class="hint">광고 · 협찬 글은 빼고 여러 후기에서 반복해서 칭찬받은 것만 · <b>담기</b>를 누르면 위 목록으로</p>'
+            +''.join(rec))
+_bk=[b['key'] for b in BUY]
+_bad=[b['key'] for b in BUY if b['list'] not in ('cv','dk') or b['grp'] not in BUYD['groups'][b['list']] or (b.get('img') and not os.path.exists(os.path.join(OUT,b['img']))) or not b.get('src')]
+if len(_bk)!=len(set(_bk)) or _bad: raise SystemExit(f'BUY 검사 실패 · 키 중복 또는 목록/그룹/사진/출처 문제 {_bad}')
+print(f'BUY 검사 통과 · {len(BUY)}개 · 사진 {sum(1 for b in BUY if b.get("img"))}장')
 
 # ───────────── 볼거리 ─────────────
 SIGHT_CATS=['🏙️ 삿포로','🌾 비에이','⚓ 오타루','🚗 근교']
@@ -1330,20 +1333,34 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(76px + env(safe-area-inset-b
 .schips,.gchips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
 .schips{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:18px}
 .buyl{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.bi{display:grid;grid-template-columns:24px 64px minmax(0,1fr) 30px;gap:10px;align-items:start;padding:12px 8px 12px 14px;border-top:1px solid var(--line)}
+.buyl:empty{display:none}
+.bi{display:grid;grid-template-columns:24px 52px minmax(0,1fr) 30px;gap:10px;align-items:center;padding:10px 8px 10px 14px;border-top:1px solid var(--line)}
+.buyl .bi:not([hidden])~.bi:not([hidden]){border-top:1px solid var(--line)}
 .bi:first-child{border-top:0}.bi[hidden]{display:none}
-.bi input{width:22px;height:22px;margin:21px 0 0;accent-color:var(--ok)}
-.bim{width:64px;height:64px;border-radius:12px;background:var(--snow);display:grid;place-items:center;font-size:30px;overflow:hidden}
+.bi input{width:22px;height:22px;margin:0;accent-color:var(--ok)}
+.bim{width:52px;height:52px;border-radius:12px;background:var(--snow);display:grid;place-items:center;font-size:26px;overflow:hidden}
 .bim img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
 .bt{display:grid;gap:2px;line-height:1.45;min-width:0}
 .bt b{font-size:14.5px;color:var(--ink)}.bt .ja{font-size:11.5px;color:var(--mut)}.bt .bd{font-size:12.5px;color:var(--ink)}.bt .bw{font-size:12px;color:var(--mut)}
-.bi.own .bt .bd{color:var(--mut)}
-.bx{border:0;background:none;color:var(--mut);font-size:15px;width:30px;height:30px;border-radius:50%;margin-top:16px}
-.bi.done .bt b{text-decoration:line-through;color:var(--mut)}.bi.done .bim,.bi.done .bd,.bi.done .bw{opacity:.45}
+.bi .bt{cursor:pointer}.bi.own .bt{cursor:default}
+.bx{border:0;background:none;color:var(--mut);font-size:15px;width:30px;height:30px;border-radius:50%}
+.bi.done .bt b{text-decoration:line-through;color:var(--mut)}.bi.done .bim,.bi.done .bw,.bi.done .ja{opacity:.45}
 .bprog{font-size:13px;color:var(--mut)}.bprog b{color:var(--ink)}
 .badd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .badd input{min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:16px var(--f)}
 .badd button{border:0;background:var(--night);color:#fff;border-radius:12px;padding:0 18px;font:700 14px var(--f)}
+.bjump{display:flex;flex-wrap:wrap;gap:6px}
+.bjump button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font:600 12.5px var(--f)}
+.bgh{margin:6px 0 -4px;font-size:13.5px;font-weight:700;color:var(--ink);scroll-margin-top:120px}
+.rcl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 12px;padding:12px 14px;border-top:1px solid var(--line);scroll-margin-top:120px}
+.rc:first-child{border-top:0}
+.rc .bim{width:72px;height:72px;font-size:32px}
+.rc .bs{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:2px}
+.rc .bput{grid-column:2;justify-self:start;border:1px solid var(--night);background:var(--night);color:#fff;border-radius:999px;padding:6px 14px;font:700 12.5px var(--f)}
+.rc.in .bput{background:none;color:var(--mut);border-color:var(--line)}
+.rc.nwflash,.bi.nwflash{animation:bflash 1.2s ease}
+@keyframes bflash{0%,60%{background:var(--lamp-soft)}100%{background:none}}
 .brs{align-self:flex-start;border:0;background:none;color:var(--mut);font:12.5px var(--f);text-decoration:underline;padding:2px 0}
 .schips button,.gchips button{border:0;background:none;color:var(--mut);border-radius:999px;padding:7px 0;font-size:12.5px;font-weight:700;white-space:nowrap}
 .schips button[aria-pressed="true"],.gchips button[aria-pressed="true"]{background:var(--night);color:#fff}
@@ -2014,43 +2031,50 @@ JS = r'''
   shopCat(ls.get('sg-shop')||0,true);
 
   /* 🛒 살 것 (편의점 · 돈키호테) · 찜과 같은 ntfy 채널(v:2) · 항목별 나중에 바꾼 쪽 우선
-     항목 = [샀음 0/1, 지움 0/1, 바꾼 시각(ms 36진), 직접 추가: 이름, 목록] */
+     추천 카드 k:키 = [샀음, 0, 바꾼 시각(ms 36진), '', '', 목록에 있음 0/1(없으면 pick 기본값)]
+     직접 추가 c… = [샀음, 지움, 바꾼 시각, 이름, 목록] */
   (function(){
     var BM={};try{BM=JSON.parse(ls.get('sg-buy')||'{}')||{}}catch(e){BM={}}
     function save(){ls.set('sg-buy',JSON.stringify(BM))}
     function tn(){return Date.now().toString(36)}
     function tv(e){return e?parseInt(e[2],36)||0:-1}
-    var hideBy={};$$('.bi[data-from]').forEach(function(li){(li.dataset.from||'').split(',').forEach(function(x){if(x)hideBy[x]=1})});
+    var hideBy={},PICK={};$$('.buyl .bi[data-id]').forEach(function(li){PICK[li.dataset.id]=li.dataset.pick==='1';(li.dataset.from||'').split(',').forEach(function(x){if(x)hideBy[x]=1})});
+    function inList(id){var e=BM[id];if(id.charAt(0)==='c')return !!e&&!e[1]&&!hideBy[id];return e&&e[5]!=null&&e[5]!==''?!!e[5]:!!PICK[id]}
     function row(id,e){var li=el('li','bi own');li.dataset.id=id;var cb=el('input');cb.type='checkbox';cb.setAttribute('aria-label','샀음');
-      var im=el('div','bim');im.appendChild(el('span',null,'📝'));var bt=el('div','bt');bt.appendChild(el('b',null,e[3]||''));bt.appendChild(el('span','bd','직접 추가 · Claude에게 말하면 사진 · 설명 채워 줌'));
+      var im=el('div','bim');im.appendChild(el('span',null,'📝'));var bt=el('div','bt');bt.appendChild(el('b',null,e[3]||''));bt.appendChild(el('span','bw','직접 추가 · Claude에게 말하면 사진 · 설명 채워 줌'));
       var x=el('button','bx','✕');x.type='button';x.setAttribute('aria-label','지우기');li.appendChild(cb);li.appendChild(im);li.appendChild(bt);li.appendChild(x);return li}
     function paint(){$$('.buyl').forEach(function(ul){var lid=ul.dataset.bl;
       Object.keys(BM).forEach(function(id){var e=BM[id];if(id.charAt(0)!=='c'||e[4]!==lid)return;if(!ul.querySelector('[data-id="'+id+'"]'))ul.appendChild(row(id,e))});
       var lis=[].slice.call(ul.children),n=0,c=0,dl=0;
-      lis.forEach(function(li,i){if(li._o==null)li._o=i;var id=li.dataset.id,e=BM[id]||[0,0],del=!!e[1]||!!hideBy[id];li.hidden=del;if(e[1]&&!hideBy[id])dl++;
-        var cb=li.querySelector('input');cb.checked=!!e[0];li.classList.toggle('done',!!e[0]);if(!del){n++;if(e[0])c++}});
+      lis.forEach(function(li,i){if(li._o==null)li._o=i;var id=li.dataset.id,e=BM[id]||[0],on=inList(id);li.hidden=!on;if(id.charAt(0)==='c'&&e[1]&&!hideBy[id])dl++;
+        var cb=li.querySelector('input');cb.checked=!!e[0];li.classList.toggle('done',!!e[0]);if(on){n++;if(e[0])c++}});
       lis.sort(function(a,b){return ((a.classList.contains('done')?1:0)-(b.classList.contains('done')?1:0))||(a._o-b._o)}).forEach(function(li){ul.appendChild(li)});
-      var bp=$('[data-bp="'+lid+'"]');if(bp)bp.innerHTML=n?('<b>'+c+'</b> / '+n+' 샀음'+(c===n?' 🎉':'')):'아직 없음 · 아래에 적어 보세요';
-      var br=$('[data-br="'+lid+'"]');if(br){br.hidden=!dl;br.textContent='🗑 지운 것 '+dl+'개 되살리기'}})}
+      var bp=$('[data-bp="'+lid+'"]');if(bp)bp.innerHTML=n?('<b>'+c+'</b> / '+n+' 샀음'+(c===n?' 🎉':'')):'아직 없음 · 아래 추천에서 담거나 직접 적어 보세요';
+      var br=$('[data-br="'+lid+'"]');if(br){br.hidden=!dl;br.textContent='🗑 지운 것 '+dl+'개 되살리기'}});
+      $$('.rc').forEach(function(rc){var on=inList(rc.dataset.id);rc.classList.toggle('in',on);rc.querySelector('.bput').textContent=on?'담음 ✓ · 빼기':'담기'})}
     var pT=null,pend=false,last='',at=0;try{var lp=JSON.parse(ls.get('sg-buy-pub')||'null');if(lp){last=lp[0];at=lp[1]}}catch(e){}
     function body(){var m={};Object.keys(BM).forEach(function(id){m[id]=BM[id]});var b=JSON.stringify({v:2,b:m});
       if(new Blob([b]).size>3800){Object.keys(m).forEach(function(id){if(id.charAt(0)==='c'&&m[id][1])delete m[id]});b=JSON.stringify({v:2,b:m})}return b}
     function pub(){if(!Object.keys(BM).length)return;pend=true;if(pT)return;pT=setTimeout(function(){pT=null;if(navigator.onLine===false)return;var b=body();
       if(b===last&&Date.now()-at<3*3600e3){pend=false;return}
       fetch(NT,{method:'POST',body:b}).then(function(r){if(r.ok){pend=false;last=b;at=Date.now();ls.set('sg-buy-pub',JSON.stringify([b,at]))}}).catch(function(){flash('🟡 연결 안 됨 · 다시 연결되면 자동 전송')})},900)}
-    function merge(m){var ch=false,newer=false;Object.keys(m||{}).forEach(function(id){var r=m[id];if(!r||r.length<3)return;if(tv(r)>tv(BM[id])){BM[id]=r.slice(0,5);ch=true}});
+    function merge(m){var ch=false,newer=false;Object.keys(m||{}).forEach(function(id){var r=m[id];if(!r||r.length<3)return;if(tv(r)>tv(BM[id])){BM[id]=r.slice(0,6);ch=true}});
       Object.keys(BM).forEach(function(id){if(tv(BM[id])>tv((m||{})[id]))newer=true});if(ch){save();paint()}return newer}
-    function set(id,i,v,extra){var e=(BM[id]||[0,0,'0']).slice();e[i]=v;e[2]=tn();if(extra){e[3]=extra[0];e[4]=extra[1]}BM[id]=e;save();paint();pub()}
+    function set(id,i,v,extra){var e=(BM[id]||[0,0,'0']).slice();while(e.length<3)e.push(0);e[i]=v;e[2]=tn();if(extra){e[3]=extra[0];e[4]=extra[1]}
+      if(id.charAt(0)!=='c'&&i!==5&&(e[5]==null||e[5]===''))e[5]=PICK[id]?1:0;for(var k=0;k<e.length;k++)if(e[k]==null)e[k]='';BM[id]=e;save();paint();pub()}
     window.SGB={merge:merge,pub:pub};
+    function flashEl(x){x.scrollIntoView({behavior:'smooth',block:'center'});x.classList.remove('nwflash');void x.offsetWidth;x.classList.add('nwflash')}
     $$('.buyl').forEach(function(ul){
       ul.addEventListener('change',function(ev){var t=ev.target;if(t.type!=='checkbox')return;var li=t.closest('.bi');set(li.dataset.id,0,t.checked?1:0);buzz(t.checked?12:5);if(t.checked)flash('샀음 ✓ · 같이 보임')});
-      ul.addEventListener('click',function(ev){var x=ev.target.closest('.bx');if(!x)return;var li=x.closest('.bi');set(li.dataset.id,1,1);buzz(8);flash('지움 · 목록 아래에서 되살리기')})});
+      ul.addEventListener('click',function(ev){var x=ev.target.closest('.bx');if(x){var li=x.closest('.bi'),id=li.dataset.id;if(id.charAt(0)==='c'){set(id,1,1);flash('지움 · 목록 아래에서 되살리기')}else{set(id,5,0);flash('뺌 · 아래 추천에서 다시 담기')}buzz(8);return}
+        var g=ev.target.closest('[data-go]');if(g){var rc=$('#rc-'+g.dataset.go);if(rc)flashEl(rc)}})});
+    $$('.rc .bput').forEach(function(bt){bt.addEventListener('click',function(){var rc=bt.closest('.rc'),id=rc.dataset.id,on=inList(id);set(id,5,on?0:1);buzz(on?6:12);flash(on?'목록에서 뺌':'담음 ✓ · 같이 보임')})});
+    $$('[data-bj]').forEach(function(b){b.addEventListener('click',function(){var h=$('#bg-'+b.dataset.bj);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})})});
     $$('.badd').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();var inp=f.querySelector('input'),t=inp.value.replace(/\s+/g,' ').trim();if(!t)return;
       var dup=[].slice.call($$('.buyl[data-bl="'+f.dataset.bl+'"] .bi:not([hidden]) .bt b')).some(function(b){return b.textContent.trim()===t});
       if(dup){flash('이미 있어요');return}
       set('c'+tn()+Math.random().toString(36).slice(2,5),0,0,[t,f.dataset.bl]);inp.value='';buzz(10);flash('추가 ✓ · 같이 보임')})});
-    $$('[data-br]').forEach(function(b){b.addEventListener('click',function(){var lid=b.dataset.br;Object.keys(BM).forEach(function(id){var e=BM[id];if(!e[1]||hideBy[id])return;
-      var mine=id.charAt(0)==='c'?e[4]===lid:!!$('.buyl[data-bl="'+lid+'"] [data-id="'+id+'"]');if(mine)set(id,1,0)});buzz(8);flash('되살림')})});
+    $$('[data-br]').forEach(function(b){b.addEventListener('click',function(){var lid=b.dataset.br;Object.keys(BM).forEach(function(id){var e=BM[id];if(id.charAt(0)==='c'&&e[1]&&!hideBy[id]&&e[4]===lid)set(id,1,0)});buzz(8);flash('되살림')})});
     paint();
   })();
   function sightCat(i,quiet){$$('.gchips button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g==i?'true':'false')});$$('.ga').forEach(function(p){p.hidden=p.dataset.g!=i});ls.set('sg-sight',i);if(!quiet){window.scrollTo(0,0);navPush()}}
@@ -2296,7 +2320,7 @@ MANIFEST={"name":"삿포로 여행","short_name":"삿포로","description":"2026
  "icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png"},{"src":"./icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 
 SW = r'''const V='sg-'+'%VER%';const IMG='sg-img2',FONT='sg-font';
-const CORE=['./','./index.html','./app.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./bus.jpg','./icn_t1_atm.jpg','./buy/mintia_mango.jpg','./buy/mochimuni.jpg','./buy/sakusaku_panda.jpg'];
+const CORE=['./','./index.html','./app.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./bus.jpg','./icn_t1_atm.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sg-')&&k!==V&&k!==IMG&&k!==FONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

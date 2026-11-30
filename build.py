@@ -1123,7 +1123,8 @@ def buy_html(lid):
     grps=[g for g in BUYD['groups'][lid] if any(b['grp']==g for b in its)]
     if len(grps)>1: rec.append('<div class="bjump">'+''.join(f'<button type="button" data-bj="{lid}{i}">{esc(g)}</button>' for i,g in enumerate(grps))+'</div>')
     for gi,g in enumerate(grps):
-        rec.append(f'<h4 class="bgh" id="bg-{lid}{gi}">{esc(g)}</h4><div class="rcl">')
+        fold=g.startswith('🔞')
+        rec.append((f'<button class="bgh bfold" type="button" id="bg-{lid}{gi}" data-fold="{lid}{gi}" aria-expanded="false">{esc(g)} <small>· 눌러서 펼치기</small></button><div class="rcl" data-foldbox="{lid}{gi}" hidden>' if fold else f'<h4 class="bgh" id="bg-{lid}{gi}">{esc(g)}</h4><div class="rcl">'))
         for b in [x for x in its if x['grp']==g]:
             meta=' · '.join(x for x in [b.get('price','')] if x)
             rec.append(f'<div class="rc" id="rc-{b["key"]}" data-id="k:{b["key"]}"><div class="bim">{_pic(b)}</div><div class="bt"><b>{esc(b["name"])}</b><span class="ja">{esc(b["ja"])}{(" · "+esc(meta)) if meta else ""}</span>'
@@ -1353,6 +1354,8 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(76px + env(safe-area-inset-b
 .bjump{display:flex;flex-wrap:wrap;gap:6px}
 .bjump button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font:600 12.5px var(--f)}
 .bgh{margin:6px 0 -4px;font-size:13.5px;font-weight:700;color:var(--ink);scroll-margin-top:120px}
+.bfold{display:block;width:100%;text-align:left;border:1px dashed var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:6px 0 0;font:700 13.5px var(--f)}
+.bfold small{font-weight:500;color:var(--mut)}
 .rcl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .rc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 12px;padding:12px 14px;border-top:1px solid var(--line);scroll-margin-top:120px}
 .rc:first-child{border-top:0}
@@ -2068,9 +2071,11 @@ JS = r'''
     $$('.buyl').forEach(function(ul){
       ul.addEventListener('change',function(ev){var t=ev.target;if(t.type!=='checkbox')return;var li=t.closest('.bi');set(li.dataset.id,0,t.checked?1:0);buzz(t.checked?12:5);if(t.checked)flash('샀음 ✓ · 같이 보임')});
       ul.addEventListener('click',function(ev){var x=ev.target.closest('.bx');if(x){var li=x.closest('.bi'),id=li.dataset.id;if(id.charAt(0)==='c'){set(id,1,1);flash('지움 · 목록 아래에서 되살리기')}else{set(id,5,0);flash('뺌 · 아래 추천에서 다시 담기')}buzz(8);return}
-        var g=ev.target.closest('[data-go]');if(g){var rc=$('#rc-'+g.dataset.go);if(rc)flashEl(rc)}})});
+        var g=ev.target.closest('[data-go]');if(g){var rc=$('#rc-'+g.dataset.go);if(rc){var fb=rc.closest('[data-foldbox]');if(fb)fold(fb.dataset.foldbox,true);flashEl(rc)}}})});
     $$('.rc .bput').forEach(function(bt){bt.addEventListener('click',function(){var rc=bt.closest('.rc'),id=rc.dataset.id,on=inList(id);set(id,5,on?0:1);buzz(on?6:12);flash(on?'목록에서 뺌':'담음 ✓ · 같이 보임')})});
-    $$('[data-bj]').forEach(function(b){b.addEventListener('click',function(){var h=$('#bg-'+b.dataset.bj);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})})});
+    function fold(k,open){var bx=$('[data-foldbox="'+k+'"]'),bt=$('[data-fold="'+k+'"]');if(!bx||!bt)return;bx.hidden=!open;bt.setAttribute('aria-expanded',open?'true':'false');var sm=bt.querySelector('small');if(sm)sm.textContent=open?'· 눌러서 접기':'· 눌러서 펼치기'}
+    $$('[data-fold]').forEach(function(bt){bt.addEventListener('click',function(){fold(bt.dataset.fold,bt.getAttribute('aria-expanded')!=='true');buzz(6)})});
+    $$('[data-bj]').forEach(function(b){b.addEventListener('click',function(){fold(b.dataset.bj,true);var h=$('#bg-'+b.dataset.bj);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})})});
     $$('.badd').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();var inp=f.querySelector('input'),t=inp.value.replace(/\s+/g,' ').trim();if(!t)return;
       var dup=[].slice.call($$('.buyl[data-bl="'+f.dataset.bl+'"] .bi:not([hidden]) .bt b')).some(function(b){return b.textContent.trim()===t});
       if(dup){flash('이미 있어요');return}

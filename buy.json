@@ -15,7 +15,8 @@
    "🧴 화장품",
    "🧺 생활용품",
    "🥃 술",
-   "📦 기타"
+   "📦 기타",
+   "🔞 성인용품"
   ]
  },
  "items": [
@@ -1281,6 +1282,109 @@
     "https://blog.naver.com/ehdwehdw1/224484709429",
     "https://blog.naver.com/charla1005/224478711370",
     "https://dime.jp/genre/1954096/"
+   ]
+  },
+  {
+   "key": "dk_ad_sagami001",
+   "list": "dk",
+   "grp": "🔞 성인용품",
+   "pick": false,
+   "name": "사가미 오리지널 0.01",
+   "ja": "サガミオリジナル 0.01",
+   "img": "buy/dk_ad_sagami001.jpg",
+   "ic": "🛍️",
+   "desc": "폴리우레탄 콘돔 중 가장 얇은 축 · 체온이 잘 느껴진다는 후기 · 단단하고 튼튼한 느낌 · 얇은 만큼 찢어짐 주의, 젤 충분히",
+   "where": "돈키 위생용품 매대 또는 18금 코너 · L 사이즈 따로 있음 · 한국보다 쌈",
+   "price": "",
+   "src": [
+    "https://xtalk.co.kr/%EC%82%AC%EA%B0%80%EB%AF%B8/",
+    "https://www.dogdrip.net/602372546"
+   ]
+  },
+  {
+   "key": "dk_ad_okamoto001",
+   "list": "dk",
+   "grp": "🔞 성인용품",
+   "pick": false,
+   "name": "오카모토 제로원 0.01",
+   "ja": "オカモト ゼロワン 0.01",
+   "img": "buy/dk_ad_okamoto001.jpg",
+   "ic": "🛍️",
+   "desc": "오카모토의 0.01 · 사가미보다 부드럽고 쫄깃하다는 비교 후기 · 착용감은 좋지만 찢어질 수 있다는 경고도",
+   "where": "돈키 위생용품 매대 또는 18금 코너 · 빨간 상자 · 3개입부터",
+   "price": "",
+   "src": [
+    "https://www.arooo.co.kr/circle/post/%EC%98%A4%EC%B9%B4%EB%AA%A8%ED%86%A0-001-%EC%BD%98%EB%8F%94-%ED%9B%84%EA%B8%B0-%F0%9F%92%97%F0%9F%92%97%EC%9A%94%EC%95%BD-f80fcfe6",
+    "https://www.teamblind.com/kr/post/%EB%8F%88%ED%82%A4%ED%98%B8%ED%85%8C-%EC%BD%98%EB%8F%94-%EC%8B%B8%EA%B8%B4%EC%8B%B8%EB%84%A4-2n7Vw0aZ"
+   ]
+  },
+  {
+   "key": "dk_ad_sagami002",
+   "list": "dk",
+   "grp": "🔞 성인용품",
+   "pick": false,
+   "name": "사가미 오리지널 0.02",
+   "ja": "サガミオリジナル 0.02",
+   "img": "buy/dk_ad_sagami002.jpg",
+   "ic": "🛍️",
+   "desc": "0.01이 나오기 전 \"가장 얇은 콘돔\" · 0.01보다 두 배 두꺼워 덜 찢어짐 · 처음이면 0.02부터라는 후기",
+   "where": "돈키 위생용품 매대 또는 18금 코너",
+   "price": "",
+   "src": [
+    "https://xtalk.co.kr/%EC%82%AC%EA%B0%80%EB%AF%B8/",
+    "https://www.wikitree.co.kr/articles/309091"
+   ]
+  },
+  {
+   "key": "dk_ad_sagami_jelly",
+   "list": "dk",
+   "grp": "🔞 성인용품",
+   "pick": false,
+   "name": "윤활젤 (사가미 · 페페 등)",
+   "ja": "サガミオリジナルゼリー / ペペローション",
+   "img": "buy/dk_ad_sagami_jelly.jpg",
+   "ic": "🛍️",
+   "desc": "얇은 콘돔이 찢어진 후기 대부분이 윤활 부족 · 같이 사 두기 · 텐가류도 젤이 있어야 한다는 댓글",
+   "where": "18금 코너 또는 위생용품 매대 · 액체라 위탁 수하물 (기내는 100ml↓)",
+   "price": "",
+   "src": [
+    "https://www.dogdrip.net/602372546",
+    "https://www.fmkorea.com/best/8293821393"
+   ]
+  },
+  {
+   "key": "dk_ad_tenga_egg",
+   "list": "dk",
+   "grp": "🔞 성인용품",
+   "pick": false,
+   "name": "텐가 에그",
+   "ja": "TENGA EGG",
+   "img": "buy/dk_ad_tenga_egg.jpg",
+   "ic": "🛍️",
+   "desc": "달걀 모양 일회용 남성용품 · 무늬별로 여러 종류 · 돈키 매장 추천 매대에 프리미엄 텐가가 놓여 있었다는 후기",
+   "where": "18금 커튼 코너 · 계산을 따로 하는 매장도 · 코너 안 사진 촬영 금지",
+   "price": "",
+   "src": [
+    "https://tommysdiner.net/3702",
+    "https://www.fmkorea.com/best/8293821393",
+    "https://www.clien.net/service/board/use/11239314"
+   ]
+  },
+  {
+   "key": "dk_ad_iroha",
+   "list": "dk",
+   "grp": "🔞 성인용품",
+   "pick": false,
+   "name": "이로하 (여성용 · TENGA 브랜드)",
+   "ja": "iroha（イロハ）",
+   "img": "buy/dk_ad_iroha.jpg",
+   "ic": "🛍️",
+   "desc": "텐가가 만든 여성용 브랜드 · 동글동글한 디자인 · 한국 후기는 많지 않아 공식 정보 위주",
+   "where": "18금 코너 또는 일본 드럭스토어 · 개인용 소량은 대체로 통관되지만 신체 모양을 본뜬 제품은 통관 보류 사례가 있음",
+   "price": "",
+   "src": [
+    "https://iroha-tenga.com/products/",
+    "https://www.kukinews.com/article/view/kuk202410020131"
    ]
   }
  ],

@@ -1,38 +1,477 @@
 {
  "groups": {
-  "cv": ["📺 박진영 픽", "🙋 같이 고른 것", "🟢 세븐일레븐", "🔵 로손", "🟣 패밀리마트", "🟠 세이코마트"],
-  "dk": ["🙋 같이 고른 것", "🍫 과자·간식", "💊 의약품", "🧴 화장품", "🧺 생활용품", "🥃 술", "📦 기타"]
+  "cv": [
+   "📺 박진영 픽",
+   "🙋 같이 고른 것",
+   "🟢 세븐일레븐",
+   "🔵 로손",
+   "🟣 패밀리마트",
+   "🟠 세이코마트"
+  ],
+  "dk": [
+   "🙋 같이 고른 것",
+   "🍫 과자·간식",
+   "💊 의약품",
+   "🧴 화장품",
+   "🧺 생활용품",
+   "🥃 술",
+   "📦 기타"
+  ]
  },
  "items": [
-  {"key":"jersey","list":"cv","grp":"📺 박진영 픽","pick":true,
-   "name":"오하요 저지 우유 푸딩","ja":"オハヨー ジャージー牛乳プリン","img":"buy/jersey_pudding.jpg","ic":"🍮",
-   "desc":"진한 저지 우유 푸딩 위에 크림을 얹은 2층 푸딩 · \"단 우유를 그대로 굳힌 맛, 거의 마시는 푸딩\"이라는 후기가 많음 · 일본 우유 푸딩 판매 1위",
-   "where":"영상 속 정확한 제품명은 기사·후기에서 찾지 못해 일본 편의점 우유 푸딩 1위 제품으로 대신 넣음 · 로손 · 패밀리마트 · 세븐 디저트 냉장 칸 · 115g",
-   "price":"약 199엔",
-   "src":["https://mognavi.jp/product/1707","https://v.daum.net/v/20250213043028758","https://www.insight.co.kr/news/567005"]},
-  {"key":"aisunomi","list":"cv","grp":"📺 박진영 픽","pick":true,
-   "name":"아이스노미 카페오레","ja":"江崎グリコ アイスの実 とろけるカフェオレ","img":"buy/aisunomi_cafeole.jpg","ic":"🍦",
-   "desc":"한 입 크기 공 모양 아이스 12알 · 겉은 사각하고 속은 부드러운 2층 · 홋카이도 생크림과 킬리만자로 커피",
-   "where":"영상 속 제품명은 확인 불가라 편의점에서 가장 찾기 쉬운 카페오레 아이스로 대신 · 아이스 냉동고 · 없으면 ドトール カフェオレアイスバー나 オハヨー 牛乳屋さんがつくったカフェオレソフト",
-   "price":"",
-   "src":["https://mognavi.jp/product/1237889","https://mognavi.jp/tag/cafeaulait_flavor/ranking/icecream"]},
-  {"key":"mochimuni","list":"cv","grp":"📺 박진영 픽","pick":true,
-   "name":"모치무니 슈 (밀크 크림)","ja":"ファミマルSweets もちむにシュー ミルククリーム","img":"buy/mochimuni.jpg","ic":"🥯",
-   "desc":"쫀득한 \"모치무니\" 슈 껍질 안에 우유 크림 · 박진영이 \"102점, JYP로 캐스팅해야 한다\"고 한 슈 · 껍질이 질기다는 후기도 있음",
-   "where":"패밀리마트에만 · 디저트 냉장 칸 · 2026-05 출시 상품이라 매장에 없을 수도",
-   "price":"税込 213엔",
-   "src":["https://mognavi.jp/product/1269239","https://www.osen.co.kr/article/G1112853170"]},
-  {"key":"sakusaku","list":"cv","grp":"🙋 같이 고른 것","pick":true,
-   "name":"사쿠사쿠판다 (밀크)","ja":"カバヤ さくさくぱんだ ミルク","img":"buy/sakusaku_panda.jpg","ic":"🐼",
-   "desc":"판다 얼굴 초콜릿 비스킷 · 표정 70가지 · 2026-09 리뉴얼로 쌀가루 비스킷이 되어 더 가볍게 바삭 · 예전 맛이 낫다는 후기도 있음",
-   "where":"편의점 과자 칸 (로손 · 세븐에서 많이 삼) · 없으면 돈키 과자 코너나 사츠도라 같은 드럭스토어 · 2026-10-06부터 슈퍼 · 드럭스토어에도",
-   "price":"",
-   "src":["https://mognavi.jp/product/1359634"]},
-  {"key":"mintia","list":"dk","grp":"🙋 같이 고른 것","pick":true,
-   "name":"민티아 망고 (마루데 토롯토 망고)","ja":"ミンティア まるでとろっとマンゴー","img":"buy/mintia_mango.jpg","ic":"🥭",
-   "desc":"망고 과즙 파우더 · 잘 익은 망고 같은 진한 단맛과 열대 향 · 민티아 첫 \"과일 식감\" 시리즈 · 50알",
-   "where":"돈키 계산대 앞 민트 · 껌 코너 · 2026-09-07 출시 · 세븐일레븐에도 많음",
-   "price":"",
-   "src":["https://mognavi.jp/product/1328876"]}
+  {
+   "key": "jersey",
+   "list": "cv",
+   "grp": "📺 박진영 픽",
+   "pick": true,
+   "name": "오하요 저지 우유 푸딩",
+   "ja": "オハヨー ジャージー牛乳プリン",
+   "img": "buy/jersey_pudding.jpg",
+   "ic": "🍮",
+   "desc": "진한 저지 우유 푸딩 위에 크림을 얹은 2층 푸딩 · \"단 우유를 그대로 굳힌 맛, 거의 마시는 푸딩\"이라는 후기가 많음 · 일본 우유 푸딩 판매 1위",
+   "where": "영상 속 정확한 제품명은 기사·후기에서 찾지 못해 일본 편의점 우유 푸딩 1위 제품으로 대신 넣음 · 로손 · 패밀리마트 · 세븐 디저트 냉장 칸 · 115g",
+   "price": "약 199엔",
+   "src": [
+    "https://mognavi.jp/product/1707",
+    "https://v.daum.net/v/20250213043028758",
+    "https://www.insight.co.kr/news/567005"
+   ]
+  },
+  {
+   "key": "aisunomi",
+   "list": "cv",
+   "grp": "📺 박진영 픽",
+   "pick": true,
+   "name": "아이스노미 카페오레",
+   "ja": "江崎グリコ アイスの実 とろけるカフェオレ",
+   "img": "buy/aisunomi_cafeole.jpg",
+   "ic": "🍦",
+   "desc": "한 입 크기 공 모양 아이스 12알 · 겉은 사각하고 속은 부드러운 2층 · 홋카이도 생크림과 킬리만자로 커피",
+   "where": "영상 속 제품명은 확인 불가라 편의점에서 가장 찾기 쉬운 카페오레 아이스로 대신 · 아이스 냉동고 · 없으면 ドトール カフェオレアイスバー나 オハヨー 牛乳屋さんがつくったカフェオレソフト",
+   "price": "",
+   "src": [
+    "https://mognavi.jp/product/1237889",
+    "https://mognavi.jp/tag/cafeaulait_flavor/ranking/icecream"
+   ]
+  },
+  {
+   "key": "mochimuni",
+   "list": "cv",
+   "grp": "📺 박진영 픽",
+   "pick": true,
+   "name": "모치무니 슈 (밀크 크림)",
+   "ja": "ファミマルSweets もちむにシュー ミルククリーム",
+   "img": "buy/mochimuni.jpg",
+   "ic": "🥯",
+   "desc": "쫀득한 \"모치무니\" 슈 껍질 안에 우유 크림 · 박진영이 \"102점, JYP로 캐스팅해야 한다\"고 한 슈 · 껍질이 질기다는 후기도 있음",
+   "where": "패밀리마트에만 · 디저트 냉장 칸 · 2026-05 출시 상품이라 매장에 없을 수도",
+   "price": "税込 213엔",
+   "src": [
+    "https://mognavi.jp/product/1269239",
+    "https://www.osen.co.kr/article/G1112853170"
+   ]
+  },
+  {
+   "key": "sakusaku",
+   "list": "cv",
+   "grp": "🙋 같이 고른 것",
+   "pick": true,
+   "name": "사쿠사쿠판다 (밀크)",
+   "ja": "カバヤ さくさくぱんだ ミルク",
+   "img": "buy/sakusaku_panda.jpg",
+   "ic": "🐼",
+   "desc": "판다 얼굴 초콜릿 비스킷 · 표정 70가지 · 2026-09 리뉴얼로 쌀가루 비스킷이 되어 더 가볍게 바삭 · 예전 맛이 낫다는 후기도 있음",
+   "where": "편의점 과자 칸 (로손 · 세븐에서 많이 삼) · 없으면 돈키 과자 코너나 사츠도라 같은 드럭스토어 · 2026-10-06부터 슈퍼 · 드럭스토어에도",
+   "price": "",
+   "src": [
+    "https://mognavi.jp/product/1359634"
+   ]
+  },
+  {
+   "key": "mintia",
+   "list": "dk",
+   "grp": "🙋 같이 고른 것",
+   "pick": true,
+   "name": "민티아 망고 (마루데 토롯토 망고)",
+   "ja": "ミンティア まるでとろっとマンゴー",
+   "img": "buy/mintia_mango.jpg",
+   "ic": "🥭",
+   "desc": "망고 과즙 파우더 · 잘 익은 망고 같은 진한 단맛과 열대 향 · 민티아 첫 \"과일 식감\" 시리즈 · 50알",
+   "where": "돈키 계산대 앞 민트 · 껌 코너 · 2026-09-07 출시 · 세븐일레븐에도 많음",
+   "price": "",
+   "src": [
+    "https://mognavi.jp/product/1328876"
+   ]
+  },
+  {
+   "key": "fm_famichiki",
+   "list": "cv",
+   "grp": "🟣 패밀리마트",
+   "pick": false,
+   "name": "파미치키",
+   "ja": "ファミチキ",
+   "img": "buy/fm_famichiki.jpg",
+   "ic": "🛍️",
+   "desc": "뼈 없는 네모난 순살 닭튀김 · 튀김옷은 얇고 바삭, 속은 촉촉 · \"패밀리마트 가면 일단 하나\"라는 후기가 가장 많음",
+   "where": "계산대 옆 핫스낵 케이스 · \"ファミチキ ください\" · 시간대에 따라 품절",
+   "price": "税込 248엔",
+   "src": [
+    "https://blog.naver.com/projsh77/224498073067",
+    "https://blog.naver.com/nolja8279/224414164295",
+    "https://www.timeout.com/tokyo/restaurants/best-convenience-store-konbini-food-in-tokyo",
+    "https://japantravelplanning.com/family-mart-japan/"
+   ]
+  },
+  {
+   "key": "fm_souffle_pudding",
+   "list": "cv",
+   "grp": "🟣 패밀리마트",
+   "pick": false,
+   "name": "수플레 푸딩",
+   "ja": "スフレ・プリン",
+   "img": "buy/fm_souffle_pudding.jpg",
+   "ic": "🛍️",
+   "desc": "아래는 커스터드 푸딩, 위는 폭신한 치즈 수플레인 2층 디저트 · \"패밀리마트 원탑 디저트\" · 달다는 평도 조금",
+   "where": "냉장 디저트 코너 · 계절 한정 맛이 자주 바뀌니 기본은 흰 라벨 スフレ・プリン",
+   "price": "税込 360엔",
+   "src": [
+    "https://blog.naver.com/ruddylee/224467954995",
+    "https://blog.naver.com/vividealab/224411833700",
+    "https://blog.naver.com/enshu1209/224405135761",
+    "https://mognavi.jp/product/140821"
+   ]
+  },
+  {
+   "key": "fm_double_shoe",
+   "list": "cv",
+   "grp": "🟣 패밀리마트",
+   "pick": false,
+   "name": "더블 슈크림",
+   "ja": "クリームたっぷり！ダブルシュー",
+   "img": "buy/fm_double_shoe.jpg",
+   "ic": "🛍️",
+   "desc": "휘핑크림 + 커스터드가 가득 든 슈 · \"일본 편의점 음식 중 1등\" 후기 · 시리즈 3종이 출시 6일 만에 300만 개",
+   "where": "냉장 디저트 코너 · 無限クリーム 로고 · 2026-10 신상품이라 교체될 수도",
+   "price": "税込 199엔",
+   "src": [
+    "https://blog.naver.com/mmoooooooo/224447912316",
+    "https://blog.naver.com/yayogakk/224484024242",
+    "https://gourmet.watch.impress.co.jp/docs/news/2149477.html"
+   ]
+  },
+  {
+   "key": "fm_tamago_sand",
+   "list": "cv",
+   "grp": "🟣 패밀리마트",
+   "pick": false,
+   "name": "타마고산도 (계란 샌드위치)",
+   "ja": "コク旨たまごサンド",
+   "img": "buy/fm_tamago_sand.jpg",
+   "ic": "🛍️",
+   "desc": "테두리 없는 부드러운 식빵에 짭조름한 에그마요가 꽉 · 아침 대용 인기 · 세븐 쪽이 낫다는 의견도",
+   "where": "냉장 샌드위치 코너",
+   "price": "税込 298엔",
+   "src": [
+    "https://blog.naver.com/s_lifelog/224468499709",
+    "https://blog.naver.com/todayme91/224315395870",
+    "https://blog.naver.com/0117_syj/224430565861",
+    "https://japantravelplanning.com/family-mart-japan/"
+   ]
+  },
+  {
+   "key": "fm_taberu_bokujo_milk",
+   "list": "cv",
+   "grp": "🟣 패밀리마트",
+   "pick": false,
+   "name": "타베루 보쿠조 밀크 (컵 우유 아이스)",
+   "ja": "赤城 たべる牧場ミルク",
+   "img": "buy/fm_taberu_bokujo_milk.jpg",
+   "ic": "🛍️",
+   "desc": "홋카이도 우유 56% + 생크림 · 자극적인 단맛 없이 진한 우유 맛이라 목장 아이스 같다는 평 · 패밀리마트 한정",
+   "where": "아이스 냉동고",
+   "price": "税込 248엔",
+   "src": [
+    "https://blog.naver.com/nolja8279/224414164295",
+    "https://blog.naver.com/mj_kh/224468585585",
+    "https://ichioshi.smt.docomo.ne.jp/articles/common/491207"
+   ]
+  },
+  {
+   "key": "fm_famichiki_red",
+   "list": "cv",
+   "grp": "🟣 패밀리마트",
+   "pick": false,
+   "name": "파미치키 레드 (매운맛)",
+   "ja": "ファミチキ（レッド）",
+   "img": "buy/fm_famichiki_red.jpg",
+   "ic": "🛍️",
+   "desc": "파미치키를 칠리로 맵게 · 맥주 안주로 좋다는 후기 · 2025 \"파미마 대상\" 1위",
+   "where": "계산대 핫스낵 케이스 · 매운 거 못 먹으면 오리지널",
+   "price": "税込 258엔",
+   "src": [
+    "https://blog.naver.com/minzzanguri/224190027205",
+    "https://blog.naver.com/projsh77/224498073067",
+    "https://www.family.co.jp/company/news_releases/2025/20251209_01.html"
+   ]
+  },
+  {
+   "key": "fm_koppepan_tamago",
+   "list": "cv",
+   "grp": "🟣 패밀리마트",
+   "pick": false,
+   "name": "생 코페빵 (계란)",
+   "ja": "生コッペパン（たまご）",
+   "img": "buy/fm_koppepan_tamago.jpg",
+   "ic": "🛍️",
+   "desc": "생크림을 넣어 쫀득 촉촉한 코페빵에 계란 샐러드 듬뿍 · 싸게 아침 해결 · 시리즈가 \"파미마 대상 2024\" 요코즈나",
+   "where": "빵 진열대 · 크림 · 팥 맛도 있음",
+   "price": "税込 150엔",
+   "src": [
+    "https://blog.naver.com/rlaalsgml357/224445008010",
+    "https://mognavi.jp/product/701703"
+   ]
+  },
+  {
+   "key": "fm_kurobutaman",
+   "list": "cv",
+   "grp": "🟣 패밀리마트",
+   "pick": false,
+   "name": "흑돼지 고기 호빵",
+   "ja": "極旨 黒豚まん",
+   "img": "buy/fm_kurobutaman.jpg",
+   "ic": "🛍️",
+   "desc": "가고시마 흑돼지 100% 큼직한 고기 호빵 · 고기가 굵게 씹히고 피가 쫀득 · 추운 날 길거리 간식",
+   "where": "계산대 옆 찐빵 스티머 · 겨울 상품이라 12월엔 확실 · 근거는 일본 매체 위주",
+   "price": "税込 250엔",
+   "src": [
+    "https://news.mynavi.jp/article/20250124-3114321/",
+    "https://ascii.jp/elem/000/004/426/4426881/",
+    "https://www.family.co.jp/company/news_releases/2025/20251209_01.html"
+   ]
+  },
+  {
+   "key": "sc_katsudon",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "핫셰프 가츠동",
+   "ja": "ホットシェフ カツ丼",
+   "img": "buy/sc_katsudon.jpg",
+   "ic": "🛍️",
+   "desc": "매장에서 지은 밥 + 바로 튀긴 돈가스 + 반숙 계란 · 밥과 토핑을 따로 포장해 안 눅눅함 · 세이코마트 매출 1위 · \"인생 편의점 가츠동\"",
+   "where": "빨간 HOT CHEF 코너가 있는 매장만 · 저녁엔 매진 잦음 → 점심 · 이른 저녁 · 곱빼기(大盛)도",
+   "price": "税込 669엔",
+   "src": [
+    "https://blog.naver.com/bbkmk21/224458694388",
+    "https://blog.naver.com/sssw0126/224479779858",
+    "https://www.hokkaido-np.co.jp/article/1207618/",
+    "https://yomuno.jp/posts/134570"
+   ]
+  },
+  {
+   "key": "sc_melon_soft",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "홋카이도 멜론 소프트",
+   "ja": "北海道メロンソフト",
+   "img": "buy/sc_melon_soft.jpg",
+   "ic": "🛍️",
+   "desc": "홋카이도 붉은 멜론 과즙 8% + 도요토미 우유 콘 아이스 · 인공 향 아닌 진짜 멜론 향 · 메로나에 익숙하면 약하다는 평도",
+   "where": "아이스 냉동고 콘 아이스 칸 · 연중 판매",
+   "price": "税込 238엔",
+   "src": [
+    "https://blog.naver.com/1023cdh/224493797044",
+    "https://blog.naver.com/ekfqlc0113/224490305737",
+    "https://macaro-ni.jp/177491",
+    "https://mognavi.jp/product/724267"
+   ]
+  },
+  {
+   "key": "sc_onigiri",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "핫셰프 왕주먹밥",
+   "ja": "ホットシェフ 大きなおにぎり",
+   "img": "buy/sc_onigiri.jpg",
+   "ic": "🛍️",
+   "desc": "매장에서 지은 밥으로 손바닥만 하게 (약 185g) · 연어 · 명란마요 등 · 따뜻할 때 먹을 수 있어 \"세코마 원픽\"",
+   "where": "HOT CHEF 진열장 · 아침에 제일 많음",
+   "price": "税込 267~289엔",
+   "src": [
+    "https://blog.naver.com/seasonyoon/224426786601",
+    "https://blog.naver.com/sssw0126/224479779858",
+    "https://yomuno.jp/posts/134570",
+    "https://macaro-ni.jp/131023"
+   ]
+  },
+  {
+   "key": "sc_toyotomi_yogurt",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "도요토미 생유 95% 마시는 요거트",
+   "ja": "Secoma 北海道とよとみ生乳95%のむヨーグルト",
+   "img": "buy/sc_toyotomi_yogurt.jpg",
+   "ic": "🛍️",
+   "desc": "생유 95%에 설탕만 · 신맛 적고 진하면서 부드러움 · \"세코마 추천 1순위\", \"이틀 연속 사러 갔다\"",
+   "where": "유제품 냉장 코너 180g 컵 · 블로그 실구매 약 168엔 · 딸기 · 떠먹는 3개입도",
+   "price": "",
+   "src": [
+    "https://blog.naver.com/lydia486_/224399017685",
+    "https://blog.naver.com/gggreung/224474523624",
+    "https://blog.naver.com/bbkmk21/224456526150",
+    "https://mognavi.jp/product/141852"
+   ]
+  },
+  {
+   "key": "sc_creamy_soft",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "홋카이도 크리미 소프트",
+   "ja": "北海道クリーミーソフト",
+   "img": "buy/sc_creamy_soft.jpg",
+   "ic": "🛍️",
+   "desc": "도요토미 우유 바닐라 콘 아이스 · 덜 달고 진한 우유 맛, 뒷맛 깔끔 · \"전문점보다 낫다\" · 멜론보다 이쪽을 꼽는 사람도 많음",
+   "where": "아이스 냉동고 · 멜론 소프트 옆",
+   "price": "税込 238엔",
+   "src": [
+    "https://blog.naver.com/bbkmk21/224458694388",
+    "https://blog.naver.com/gggreung/224474523624",
+    "https://macaro-ni.jp/177491",
+    "https://tabimaniajapan.com/culture/the-ultimate-guide-to-seicomart-hokkaidos-favorite-local-convenience-store"
+   ]
+  },
+  {
+   "key": "sc_fried_chicken",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "핫셰프 프라이드치킨",
+   "ja": "ホットシェフ フライドチキン",
+   "img": "buy/sc_fried_chicken.jpg",
+   "ic": "🛍️",
+   "desc": "매장에서 반죽 입혀 튀기는 순살 5조각 · 육즙 있고 스파이시 · \"평범, 곁들이는 정도\"라는 평도",
+   "where": "HOT CHEF 진열장 · 소금맛(うま塩)도",
+   "price": "税込 365엔",
+   "src": [
+    "https://blog.naver.com/1023cdh/224493797044",
+    "https://blog.naver.com/sssw0126/224479779858",
+    "https://macaro-ni.jp/131023"
+   ]
+  },
+  {
+   "key": "sc_potato_fry",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "핫셰프 홋카이도 감자튀김",
+   "ja": "ホットシェフ 道産ポテトのフライ",
+   "img": "buy/sc_potato_fry.jpg",
+   "ic": "🛍️",
+   "desc": "홋카이도 감자를 껍질째 썰어 소금만 · 포슬포슬, 감자 맛이 진함 · \"강력 추천 맥주 안주\"",
+   "where": "HOT CHEF 진열장 · 약 30조각 1팩",
+   "price": "税込 약 225엔",
+   "src": [
+    "https://blog.naver.com/bbkmk21/224458694388",
+    "https://blog.naver.com/smile86/224434360407",
+    "https://macaro-ni.jp/131023"
+   ]
+  },
+  {
+   "key": "sc_melon_monaka",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "홋카이도 멜론 모나카",
+   "ja": "Secoma 北海道メロンモナカ",
+   "img": "buy/sc_melon_monaka.jpg",
+   "ic": "🛍️",
+   "desc": "바삭한 모나카 안에 홋카이도 멜론 과즙 아이스 · 멜론 맛이 진하다는 평 · 콘보다 들고 먹기 편함",
+   "where": "아이스 냉동고 · 연중 판매 · 블로그 실구매 약 178엔",
+   "price": "",
+   "src": [
+    "https://blog.naver.com/gyuri2393_/224439068214",
+    "https://blog.naver.com/smile86/224434360407",
+    "https://blog.naver.com/alswldud1/224489788157",
+    "https://mognavi.jp/product/446601"
+   ]
+  },
+  {
+   "key": "sc_oh_yakitoukibi",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "오! 야키토키비 (구운 옥수수 쌀과자)",
+   "ja": "YOSHIMI 札幌おかき Oh!焼とうきび",
+   "img": "buy/sc_oh_yakitoukibi.jpg",
+   "ic": "🛍️",
+   "desc": "오도리공원 구운 옥수수를 재현한 간장맛 쌀과자 + 동결건조 옥수수 알 · 고소 짭조름 · 맥주 안주 · 기념품 · \"무난하다\"는 평도",
+   "where": "과자 · 기념품 진열대 · 세이코마트 전용 아님 (공항 · 돈키에도) · 블로그 실구매 약 250엔",
+   "price": "",
+   "src": [
+    "https://blog.naver.com/smile86/224434360407",
+    "https://blog.naver.com/alswldud1/224489788157",
+    "https://blog.naver.com/gggreung/224474523624",
+    "https://mognavi.jp/product/9000000439422"
+   ]
+  },
+  {
+   "key": "sc_yakisoba_bento",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "야키소바 벤토 (컵 야키소바)",
+   "ja": "マルちゃん やきそば弁当",
+   "img": "buy/sc_yakisoba_bento.jpg",
+   "ic": "🛍️",
+   "desc": "홋카이도에서만 파는 컵 야키소바 · 면 데친 물에 동봉 수프를 타서 국물까지 · 달짝지근한 소스 · \"너무 짜다\"는 후기도",
+   "where": "컵라면 진열대 · 세이코마트 전용 아님 (홋카이도 어디서나)",
+   "price": "税込 238엔",
+   "src": [
+    "https://blog.naver.com/j11072000/224470872826",
+    "https://blog.naver.com/1023cdh/224493797044",
+    "https://macaro-ni.jp/177469",
+    "https://mognavi.jp/product/7277"
+   ]
+  },
+  {
+   "key": "sc_hokkaido_milk",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "세코마 홋카이도 우유",
+   "ja": "Secoma 北海道牛乳",
+   "img": "buy/sc_hokkaido_milk.jpg",
+   "ic": "🛍️",
+   "desc": "유지방 3.6% 홋카이도 우유 · 진하고 고소 · 숙소 아침용 · 가성비",
+   "where": "우유 냉장고 · 작은 용량 · 도요토미 밀크커피도",
+   "price": "税込 약 254엔 (1L)",
+   "src": [
+    "https://macaro-ni.jp/131023",
+    "https://blog.naver.com/1023cdh/224493797044",
+    "https://soranews24.com/2023/09/04/dont-forget-that-the-best-convenience-store-in-northern-japan-has-branches-farther-south-too/"
+   ]
+  },
+  {
+   "key": "sc_guarana",
+   "list": "cv",
+   "grp": "🟠 세이코마트",
+   "pick": false,
+   "name": "가라나 (과라나 탄산)",
+   "ja": "ガラナ（コアップガラナ など）",
+   "img": "buy/sc_guarana.jpg",
+   "ic": "🛍️",
+   "desc": "홋카이도 소울 드링크 · 콜라 비슷한데 체리콕 + 약초 향 · 호불호 크니 경험 삼아 하나만",
+   "where": "음료 냉장고 · 홋카이도 어느 편의점에나",
+   "price": "税込 135엔 (500ml · 세코마 PB)",
+   "src": [
+    "https://macaro-ni.jp/131023",
+    "https://blog.naver.com/1023cdh/224493797044",
+    "https://soranews24.com/2023/09/04/dont-forget-that-the-best-convenience-store-in-northern-japan-has-branches-farther-south-too/"
+   ]
+  }
  ]
 }

@@ -1123,7 +1123,7 @@ def buy_html(lid):
     grps=[g for g in BUYD['groups'][lid] if any(b['grp']==g for b in its)]
     if len(grps)>1: rec.append('<div class="bjump">'+''.join(f'<button type="button" data-bj="{lid}{i}">{esc(g)}</button>' for i,g in enumerate(grps))+'</div>')
     for gi,g in enumerate(grps):
-        fold=g.startswith('🔞')
+        fold=False  # 접는 그룹이 필요하면 조건을 넣기 (예: g.startswith('🔞'))
         rec.append((f'<button class="bgh bfold" type="button" id="bg-{lid}{gi}" data-fold="{lid}{gi}" aria-expanded="false">{esc(g)} <small>· 눌러서 펼치기</small></button><div class="rcl" data-foldbox="{lid}{gi}" hidden>' if fold else f'<h4 class="bgh" id="bg-{lid}{gi}">{esc(g)}</h4><div class="rcl">'))
         for b in [x for x in its if x['grp']==g]:
             meta=' · '.join(x for x in [b.get('price','')] if x)

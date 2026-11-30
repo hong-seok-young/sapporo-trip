@@ -1125,6 +1125,8 @@ def buy_html(lid):
     for gi,g in enumerate(grps):
         fold=False  # 접는 그룹이 필요하면 조건을 넣기 (예: g.startswith('🔞'))
         rec.append((f'<button class="bgh bfold" type="button" id="bg-{lid}{gi}" data-fold="{lid}{gi}" aria-expanded="false">{esc(g)} <small>· 눌러서 펼치기</small></button><div class="rcl" data-foldbox="{lid}{gi}" hidden>' if fold else f'<h4 class="bgh" id="bg-{lid}{gi}">{esc(g)}</h4><div class="rcl">'))
+        gn=BUYD.get('gnotes',{}).get(g)
+        if gn: rec.append('<div class="shi bgn"><div class="shw">'+'<br>'.join('· '+esc(t) for t in gn)+'</div><div class="shm">'+_src_links(BUYD.get('gnotes_src',{}).get(g,[]))+'</div></div>')
         for b in [x for x in its if x['grp']==g]:
             meta=' · '.join(x for x in [b.get('price','')] if x)
             rec.append(f'<div class="rc" id="rc-{b["key"]}" data-id="k:{b["key"]}"><div class="bim">{_pic(b)}</div><div class="bt"><b>{esc(b["name"])}</b><span class="ja">{esc(b["ja"])}{(" · "+esc(meta)) if meta else ""}</span>'
@@ -1356,6 +1358,8 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(76px + env(safe-area-inset-b
 .bgh{margin:6px 0 -4px;font-size:13.5px;font-weight:700;color:var(--ink);scroll-margin-top:120px}
 .bfold{display:block;width:100%;text-align:left;border:1px dashed var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:6px 0 0;font:700 13.5px var(--f)}
 .bfold small{font-weight:500;color:var(--mut)}
+.shi .shm .lk{margin-right:10px;display:inline-block}
+.rcl>.bgn{border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--snow)}
 .rcl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .rc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 12px;padding:12px 14px;border-top:1px solid var(--line);scroll-margin-top:120px}
 .rc:first-child{border-top:0}

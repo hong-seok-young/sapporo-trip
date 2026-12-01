@@ -2013,10 +2013,10 @@ JS = r'''
   var es=null;
   function listen(){if(!window.EventSource||navigator.onLine===false){stat('🟡 오프라인 · 이 폰 찜만 표시');return}try{if(es)es.close()}catch(e){}
     es=new EventSource(NT+'/sse?since=all');
-    es.onopen=function(){stat('🟢 실시간 공유 중');if(Object.keys(SM).length)publish();if(window.SGB)SGB.pub()};
-    es.onmessage=function(ev){try{var j=JSON.parse(ev.data);if(j.event!=='message')return;var d=JSON.parse(j.message);if(d&&d.v===1&&merge(d.m))publish();else if(d&&d.v===2&&window.SGB&&SGB.merge(d.b))SGB.pub()}catch(e){}};
+    es.onopen=function(){stat('🟢 실시간 공유 중');if(Object.keys(SM).length)publish();if(window.SGB)SGB.pub();if(window.SGC)SGC.pub()};
+    es.onmessage=function(ev){try{var j=JSON.parse(ev.data);if(j.event!=='message')return;var d=JSON.parse(j.message);if(d&&d.v===1&&merge(d.m))publish();else if(d&&d.v===2&&window.SGB&&SGB.merge(d.b))SGB.pub();else if(d&&d.v===3&&window.SGC&&SGC.merge(d.c))SGC.pub()}catch(e){}};
     es.onerror=function(){stat('🟡 연결 재시도 중…')}}
-  window.addEventListener('online',function(){listen();if(pending)publish();if(window.SGB)SGB.pub()});window.addEventListener('offline',function(){stat('🟡 오프라인 · 다시 연결되면 자동 반영')});
+  window.addEventListener('online',function(){listen();if(pending)publish();if(window.SGB)SGB.pub();if(window.SGC)SGC.pub()});window.addEventListener('offline',function(){stat('🟡 오프라인 · 다시 연결되면 자동 반영')});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&(!es||es.readyState===2))listen()});
   var stm=$('#stm');
   function stList(){var b=$('#stm-b');b.innerHTML='';var L=[];FOOD_DATA.forEach(function(d,i){if(on(i))L.push(i)});
@@ -2091,11 +2091,25 @@ JS = r'''
   $$('.gchips button').forEach(function(b){b.addEventListener('click',function(){sightCat(b.dataset.g);buzz(6)})});
   sightCat(ls.get('sg-sight')||0,true);
   /* 체크리스트 */
-  var saved={};try{saved=JSON.parse(ls.get('sg-checks')||'{}')||{}}catch(e){}
+  /* 체크리스트 · 찜과 같은 ntfy 채널(v:3)로 두 폰 공유 · 항목별 나중에 바꾼 쪽 우선
+     CS = {id:[체크 0/1, 바꾼 시각(ms 36진)]} · 기록이 없으면 data-def(기본 완료) 기준 */
+  var CS={};try{CS=JSON.parse(ls.get('sg-checks2')||'null')||null}catch(e){CS=null}
+  if(!CS){CS={};try{var old=JSON.parse(ls.get('sg-checks')||'{}')||{};Object.keys(old).forEach(function(k){CS[k]=[old[k]?1:0,'1']})}catch(e){}}
+  function csSave(){ls.set('sg-checks2',JSON.stringify(CS))}
+  function csOn(b){var e=CS[b.id];return e?!!e[0]:!!b.dataset.def}
+  function csPaint(){$$('.checks input').forEach(function(b){b.checked=csOn(b)});prog()}
+  var cT=null,cLast='',cAt=0;try{var cp0=JSON.parse(ls.get('sg-checks-pub')||'null');if(cp0){cLast=cp0[0];cAt=cp0[1]}}catch(e){}
+  function csPub(){if(!Object.keys(CS).length||cT)return;cT=setTimeout(function(){cT=null;if(navigator.onLine===false)return;var body=JSON.stringify({v:3,c:CS});
+    if(body===cLast&&Date.now()-cAt<3*3600e3)return;
+    fetch(NT,{method:'POST',body:body}).then(function(r){if(r.ok){cLast=body;cAt=Date.now();ls.set('sg-checks-pub',JSON.stringify([body,cAt]))}}).catch(function(){flash('🟡 연결 안 됨 · 다시 연결되면 자동 전송')})},900)}
+  function csTv(e){return e?parseInt(e[1],36)||0:-1}
+  function csMerge(m){var ch=false,newer=false;Object.keys(m||{}).forEach(function(id){var r=m[id];if(!r||r.length<2)return;if(csTv(r)>csTv(CS[id])){CS[id]=[r[0]?1:0,r[1]];ch=true}});
+    Object.keys(CS).forEach(function(id){if(csTv(CS[id])>csTv((m||{})[id]))newer=true});if(ch){csSave();csPaint()}return newer}
+  window.SGC={merge:csMerge,pub:csPub};
   function prog(){['todo','pack'].forEach(function(n){var l=$$('[data-l="'+n+'"] input'),c=0;l.forEach(function(b){if(b.checked)c++});$('#'+n+'-n').textContent=c+'/'+l.length;$('#'+n+'-ring').style.strokeDashoffset=97.4*(1-(l.length?c/l.length:0));var lab=$('#'+n+'-n').nextElementSibling;if(lab)lab.textContent=(c===l.length&&l.length)?(n==='todo'?'할 일 끝! 🎉':'짐 다 쌌다! 🎒✨'):(n==='todo'?'할 일':'짐')})}
-  function bindChk(b){if(saved[b.id]||(saved[b.id]===undefined&&b.dataset.def))b.checked=true;b.addEventListener('change',function(){saved[b.id]=b.checked;ls.set('sg-checks',JSON.stringify(saved));prog();buzz(b.checked?10:5)})}
+  function bindChk(b){b.checked=csOn(b);b.addEventListener('change',function(){CS[b.id]=[b.checked?1:0,Date.now().toString(36)];csSave();prog();csPub();buzz(b.checked?10:5);if(b.checked)flash('체크 ✓ · 같이 보임')})}
   $$('.checks input').forEach(bindChk);
-  prog();
+  prog();csPub();
 
   /* 복사 버튼들 */
   $$('[data-ad]').forEach(function(b){b.addEventListener('click',function(){cp(b.dataset.ad,b.dataset.n)})});

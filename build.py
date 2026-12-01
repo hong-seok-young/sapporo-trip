@@ -421,12 +421,15 @@ TIPS=f'''
 '''
 
 # ───────────── 체크 ─────────────
-def chk(id,txt,*notes,done=False):
+def chk(id,txt,*notes,done=False,start=None):
     x=''.join(f'<span class="x">{n}</span>' for n in notes)
-    return f'<li><label><input type="checkbox" id="{id}"{' data-def="1"' if done else ''}><span>{txt}{x}</span></label></li>'
+    return f'<li><label><input type="checkbox" id="{id}"{' data-def="1"' if done else ''}{(' data-from="'+start+'"') if start else ''}><span>{txt}{x}</span></label></li>'
 
 TODO=f'''
 <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle cx="18" cy="18" r="15.5" class="fg" id="todo-ring"/></svg><div><b id="todo-n">0/0</b><span>할 일</span></div></div>
+<div class="shi"><div class="shw">📲 <b>할 일 알림</b> · 체크 안 한 할 일을 하루 5번(9 · 12 · 15 · 18 · 21시) 폰으로 보내고, 여기서 체크하면 멈춤 · 온라인 체크인처럼 아직 못 하는 건 그때부터</div>
+<div class="shm">① <b>ntfy</b> 앱 설치 (<a class="lk" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">아이폰</a> · <a class="lk" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">안드로이드</a>) ② ＋ 눌러 아래 이름 구독 ③ 알림 허용 · 두 폰 다</div>
+<div class="kv"><div><span>구독할 이름</span><b class="mono copyable" data-ad="sgtrip-LCIViULKlZ3R5QgRDkdHxrDJ-alert" data-n="구독 이름">sgtrip-LCIViULKlZ3R5QgRDkdHxrDJ-alert</b></div></div></div>
 <h3 class="sec">📌 지금</h3>
 <ul class="checks" data-l="todo">
 {chk('t1','국제운전면허증 수령','10/26 신청 · 발급 완료 · 회사(DX팀)로 등기 · 11/2~11/9경 도착 · 발송 당일 문자','둘 다 운전 시 둘 다 · 종이 원본 지참')}
@@ -442,9 +445,9 @@ TODO=f'''
 <h3 class="sec">⏰ 직전</h3>
 <ul class="checks" data-l="todo">
 {chk('t9','구글맵 오프라인 지도 다시 받기 (11/26경)','10/28 1차 다운로드 완료 · 출발 1주일 전 업데이트 · 공항~삿포로~오타루 / 비에이~아사히카와 2구역')}
-{chk('t10','파라타항공 온라인 체크인 · 12/2 10:05 ~ 12/3 08:05','국제선 = 출발 24시간 전 ~ 2시간 전 · 웹/앱 · 두 명 다','인천은 온라인 · 키오스크 수속만 → 탑승권 받고 위탁 짐만 T1 K19~K30 셀프 수하물 카운터 · 카운터 마감 출발 1시간 전(09:05) · 탑승 마감 10분 전','짐 추가 구매는 출발 24시간 전까지(가는 편 12/2 10:05 · 오는 편 12/5 14:05) · 그 뒤엔 공항에서 비싸게','<a class="lk" href="https://www.parataair.com/ko/checkIn/viewCheckInLogin.do" target="_blank" rel="noopener">파라타 온라인 체크인</a>')}
+{chk('t10','파라타항공 온라인 체크인 · 12/2 10:05 ~ 12/3 08:05','국제선 = 출발 24시간 전 ~ 2시간 전 · 웹/앱 · 두 명 다','인천은 온라인 · 키오스크 수속만 → 탑승권 받고 위탁 짐만 T1 K19~K30 셀프 수하물 카운터 · 카운터 마감 출발 1시간 전(09:05) · 탑승 마감 10분 전','짐 추가 구매는 출발 24시간 전까지(가는 편 12/2 10:05 · 오는 편 12/5 14:05) · 그 뒤엔 공항에서 비싸게','<a class="lk" href="https://www.parataair.com/ko/checkIn/viewCheckInLogin.do" target="_blank" rel="noopener">파라타 온라인 체크인</a>',start='2026-12-02T10:05:00+09:00')}
 {chk('t11','이심 설치 · 한국 번호 데이터 로밍 끄기','12/1 발급 · 도시락이심 로컬 일본 무제한 4일 KDDI(au망) · 설치 링크는 도시락 문자/카톡','한국에서 미리 설치 OK · 사용 4일은 일본 망에 처음 붙을 때부터 · 설치 중 다른 앱으로 이동 ✗ (재설치 불가) · 설치 후 다른 폰으로 못 옮김','로컬망이라 이심 쪽 데이터 로밍은 안 켜도 됨 · 도착 후 데이터 회선을 이심으로','듀얼심: 데이터 = 이심 · 한국 번호 = 데이터 로밍 끄고 회선 ON','비상시 공항 Wi-Fi: NewChitose_Airport_Free_Wi-Fi (국제선 OK)','문제 생기면 이심 절대 삭제 ✗ → 카카오톡 @도시락통 · 내비 폰 = KDDI')}
-{chk('t12','비에이 날씨 · 도로 확인')}
+{chk('t12','비에이 날씨 · 도로 확인','12/4 아침 · 더보기 › 정보의 tenki.jp 비에이 · 홋카이도 국도 통행규제',start='2026-12-04T06:00:00+09:00')}
 </ul>
 '''
 

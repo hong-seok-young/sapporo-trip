@@ -90,4 +90,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception as e:   # ntfy 한도 · 일시 오류 → 다음 회차에 다시 (실패 메일 안 가게 0으로 끝냄)
+        print('skip:', repr(e))

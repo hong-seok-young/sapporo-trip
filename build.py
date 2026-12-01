@@ -164,7 +164,7 @@ TL={
  stop('08:30','엔화 수령 · 5만엔','인터넷 환전 신청분 · T1 3층 3번 출국장 옆 환전소 ②(24시간) 또는 5번 옆 ①(06–22) · 신분증 · 면세구역 안 ③(25번 게이트)은 수령 불가 · 위치도는 더보기 › 환전·ATM',ic='💴'),
  stop('09:35','탑승 시작',ic='🎫'),
  stop('10:05','인천 출발 <span class="code">WE0531</span>',ic='✈️'),
- stop('12:45','신치토세 도착','입국 · 세관',tiles(tile('CTS',cap='신치토세 공항')),ic='🛬'),
+ stop('12:45','신치토세 도착','입국 · 세관 · QR은 예약 › 항공 (각자 1개)',tiles(tile('CTS',cap='신치토세 공항')),ic='🛬'),
  stop('13:30','타임즈 카운터 → 셔틀 약 10분','<a class="lk" href="https://www.timescar-rental.com/en/hokkaido/shop/0105/route02.html" target="_blank" rel="noopener">국제선에서 카운터 가는 길</a>',tiles(tile('TIMES')),ic='🚐'),
  stop('13:45','렌터카 픽업','서류 · 결제 · HEP 4일권 · 흠집 사진 (상세는 예약 › 렌터카)',ic='🔑'),
  stop('(선택)','맥주 공장 견학 → 호텔','삿포로 맥주 홋카이도 공장(恵庭 · 공항 25분 · 삿포로 가는 길) 픽업 후 14:15 출발 → 15:00 투어 60분 1,000엔 · 갓 만든 サッポロクラシック 2잔 (운전자는 무알콜) · 투어 4주 전 오전 8시부터 웹 예약 (12/3 회는 11/5부터 열림 → 지금 예약 가능) · 넣으면 16:10 공장 출발 → 호텔 17시쯤 · 기린 치토세 공장은 볼거리 탭 「근교」',tiles(tile('SBEER',phone=('+81123325802','0123-32-5802'))),ic='🍺'),
@@ -233,6 +233,13 @@ HERO_JSON=json.dumps([{'d':d['d'],'w':d['w'],'title':d['title'],'sub':d['sub'],'
 # ───────────── 예약 ─────────────
 def row(k,v,cls=''): return f'<div class="row{(" "+cls) if cls else ""}"><span class="k">{k}</span><span class="v">{v}</span></div>'
 
+# 🛂 Visit Japan Web QR · 여권 정보가 들어 있어 AES-GCM 암호문만 저장 (vjw.enc.json) · 비밀번호는 폰에서 한 번 입력
+_vp=os.path.join(os.path.dirname(os.path.abspath(__file__)),'vjw.enc.json')
+VJW_JSON=open(_vp,encoding='utf-8').read().strip() if os.path.exists(_vp) else 'null'
+VJW_HTML='''<h3 class="sec">🛂 입국 QR (Visit Japan Web)</h3>
+<div class="vjw"><p class="hint">입국심사 · 세관 공용 · 사람마다 1개 · 여권 정보가 들어 있어 잠가 둠 · 비밀번호는 이 폰에서 한 번만</p>
+<form class="vjwf" id="vjw-f"><input type="password" autocomplete="off" enterkeyhint="go" placeholder="QR 비밀번호"><button type="submit">열기</button></form>
+<div class="vjwq" id="vjw-q" hidden></div><button class="brs" type="button" id="vjw-lock" hidden>🔒 이 폰에서 다시 잠그기</button></div>'''
 FLIGHT=f'''
 <article class="tk">
   <header class="tk-h"><span>파라타항공</span><span class="code">WE0531</span><span>12.03 목</span></header>
@@ -244,6 +251,7 @@ FLIGHT=f'''
   <div class="kv"><div><span>예약번호</span>{sv('pnr','big copyable')}</div><div><span>위탁 수하물</span><b>15kg / 인</b></div></div>
   <div class="barcode"></div>
 </article>
+{VJW_HTML}
 '''
 
 STAY=f'''
@@ -1359,6 +1367,17 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(76px + env(safe-area-inset-b
 .bfold{display:block;width:100%;text-align:left;border:1px dashed var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:6px 0 0;font:700 13.5px var(--f)}
 .bfold small{font-weight:500;color:var(--mut)}
 .shi .shm .lk{margin-right:10px;display:inline-block}
+.vjw{display:grid;gap:10px}
+.vjwf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.vjwf input{min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:16px var(--f)}
+.vjwf button{border:0;background:var(--night);color:#fff;border-radius:12px;padding:0 18px;font:700 14px var(--f)}
+.vjwq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vjwq button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px 8px;display:grid;gap:6px;justify-items:center;color:#111;font:700 13px var(--f)}
+.vjwq img{width:100%;max-width:220px;image-rendering:pixelated}
+.vjwq small{font-weight:500;color:#666}
+.vjwbig{position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-items:center;align-content:center;gap:14px;padding:20px;color:#111;text-align:center}
+.vjwbig img{width:min(92vw,560px);image-rendering:pixelated}
+.vjwbig b{font:800 22px var(--f)}.vjwbig span{font:14px var(--f);color:#555}
 .rcl>.bgn{border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--snow)}
 .rcl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .rc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 12px;padding:12px 14px;border-top:1px solid var(--line);scroll-margin-top:120px}
@@ -2111,6 +2130,22 @@ JS = r'''
   $$('.checks input').forEach(bindChk);
   prog();csPub();
 
+  /* 🛂 입국 QR · 브라우저에서 복호화 (WebCrypto · PBKDF2 → AES-GCM) */
+  (function(){var V=(window.VJW_DATA||null),f=$('#vjw-f'),q=$('#vjw-q'),lk=$('#vjw-lock');if(!V||!f)return;
+    function b64(x){var s=atob(x),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+    function open_(pw,quiet){if(!(window.crypto&&crypto.subtle)){if(!quiet)flash('이 브라우저는 QR 잠금 해제를 지원하지 않아요');return}
+      crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(k){
+        return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(V.salt),iterations:V.it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(key){
+        return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(V.iv)},key,b64(V.ct))}).then(function(buf){
+        var L=JSON.parse(new TextDecoder().decode(buf));ls.set('sg-vjw',pw);q.innerHTML='';
+        L.forEach(function(x){var b=el('button');b.type='button';var im=el('img');im.src='data:image/png;base64,'+x.png;im.alt='';b.appendChild(im);b.appendChild(el('span',null,x.ko+' · '+x.en));b.appendChild(el('small',null,'누르면 크게'));
+          b.addEventListener('click',function(){var o=el('div','vjwbig'),i2=el('img');i2.src=im.src;i2.alt='';o.appendChild(el('b',null,x.ko));o.appendChild(i2);o.appendChild(el('span',null,x.en+' · 입국심사 · 세관 공용 · 화면 밝기 최대로 · 누르면 닫기'));o.addEventListener('click',function(){o.remove()});document.body.appendChild(o);buzz(8)});q.appendChild(b)});
+        q.hidden=false;f.hidden=true;lk.hidden=false;if(!quiet){flash('QR 열림 ✓');buzz(10)}
+      }).catch(function(){if(!quiet){flash('비밀번호가 달라요');buzz(20)}else ls.del('sg-vjw')})}
+    f.addEventListener('submit',function(e){e.preventDefault();var i=f.querySelector('input'),pw=i.value.trim();if(pw){open_(pw);i.value=''}});
+    lk.addEventListener('click',function(){ls.del('sg-vjw');q.innerHTML='';q.hidden=true;f.hidden=false;lk.hidden=true;flash('🔒 잠금')});
+    var sv=ls.get('sg-vjw');if(sv)open_(sv,true)})();
+
   /* 복사 버튼들 */
   $$('[data-ad]').forEach(function(b){b.addEventListener('click',function(){cp(b.dataset.ad,b.dataset.n)})});
   $$('[data-cp]').forEach(function(b){b.addEventListener('click',function(){cp(b.dataset.cp)})});
@@ -2335,7 +2370,7 @@ PAGE=f'''<!doctype html>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lbx" aria-label="닫기">✕</button><figure><img id="lbi" alt=""><div class="st" id="lbs"></div><figcaption id="lbc"></figcaption></figure></div>
 <div class="sheet" id="sheet" hidden><div class="sh-bg" id="sh-bg"></div><div class="sh-c"><div class="sh-img" id="sh-img"></div><div class="sh-b" id="sh-b"></div></div></div>
 <div class="toast" id="toast"></div>
-<script>var HERO_DATA={HERO_JSON};var NEWS_DATA={NEWS_JSON};var FOOD_DATA={FOOD_JSON};{JS}</script>
+<script>var HERO_DATA={HERO_JSON};var NEWS_DATA={NEWS_JSON};var FOOD_DATA={FOOD_JSON};var VJW_DATA={VJW_JSON};{JS}</script>
 </body>
 </html>
 '''

@@ -413,9 +413,9 @@ TIPS=f'''
 '''
 
 # ───────────── 체크 ─────────────
-def chk(id,txt,*notes):
+def chk(id,txt,*notes,done=False):
     x=''.join(f'<span class="x">{n}</span>' for n in notes)
-    return f'<li><label><input type="checkbox" id="{id}"><span>{txt}{x}</span></label></li>'
+    return f'<li><label><input type="checkbox" id="{id}"{' data-def="1"' if done else ''}><span>{txt}{x}</span></label></li>'
 
 TODO=f'''
 <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle cx="18" cy="18" r="15.5" class="fg" id="todo-ring"/></svg><div><b id="todo-n">0/0</b><span>할 일</span></div></div>
@@ -425,7 +425,7 @@ TODO=f'''
 </ul>
 <h3 class="sec">🗓️ 1~2주 전</h3>
 <ul class="checks" data-l="todo">
-{chk('t4','Visit Japan Web 등록','<a class="lk" href="https://vjw-lp.digital.go.jp" target="_blank" rel="noopener">vjw-lp.digital.go.jp</a> · 착륙 6시간 전까지 · 한 계정에 2인 · 숙소: 도큐 REI · 입국·세관 QR 2개 스크린샷')}
+{chk('t4','Visit Japan Web 등록','12/1 완료 · 2인 각자 입국심사 · 세관 신고 → QR 1개씩 (입국심사 · 세관 공용) · 폰에서 다시 스크린샷 · 여자친구 QR은 여자친구 폰으로','<a class="lk" href="https://vjw-lp.digital.go.jp" target="_blank" rel="noopener">vjw-lp.digital.go.jp</a>',done=True)}
 {chk('t5','엔화 환전 5만엔','인터넷 환전 완료 · 12/3 인천 T1 3층 환전소 ②에서 수령 · 신분증')}
 {chk('t6','카드 해외결제 · PIN 확인','비자 + 마스터')}
 {chk('t7','식당 예약 (온라인만)','12/5 점심 쿠키젠 → JPNEAZY 웹 (1인 약 8,600엔 · 확정 24시간 · 대안 이세즈시·타카라즈시도 JPNEAZY) · 12/3 첫 저녁 → 쿠넬·아리마는 전화만이라 도큐 REI 호텔에 이메일로 예약 부탁 / 아라키는 JPNEAZY 웹 (1인 약 3.5만엔 · 예산 초과) · 다루마는 예약 불가 → 줄')}
@@ -2093,7 +2093,7 @@ JS = r'''
   /* 체크리스트 */
   var saved={};try{saved=JSON.parse(ls.get('sg-checks')||'{}')||{}}catch(e){}
   function prog(){['todo','pack'].forEach(function(n){var l=$$('[data-l="'+n+'"] input'),c=0;l.forEach(function(b){if(b.checked)c++});$('#'+n+'-n').textContent=c+'/'+l.length;$('#'+n+'-ring').style.strokeDashoffset=97.4*(1-(l.length?c/l.length:0));var lab=$('#'+n+'-n').nextElementSibling;if(lab)lab.textContent=(c===l.length&&l.length)?(n==='todo'?'할 일 끝! 🎉':'짐 다 쌌다! 🎒✨'):(n==='todo'?'할 일':'짐')})}
-  function bindChk(b){if(saved[b.id])b.checked=true;b.addEventListener('change',function(){saved[b.id]=b.checked;ls.set('sg-checks',JSON.stringify(saved));prog();buzz(b.checked?10:5)})}
+  function bindChk(b){if(saved[b.id]||(saved[b.id]===undefined&&b.dataset.def))b.checked=true;b.addEventListener('change',function(){saved[b.id]=b.checked;ls.set('sg-checks',JSON.stringify(saved));prog();buzz(b.checked?10:5)})}
   $$('.checks input').forEach(bindChk);
   prog();
 

@@ -1,11 +1,12 @@
 name: 할 일 알림
 on:
   schedule:
-    - cron: '7 0,3,6,9,12 * * *'   # 한국 시간 9 · 12 · 15 · 18 · 21시쯤 (GitHub 지연 있을 수 있음)
+    - cron: '7 0,3,6,9,12 * * *'   # 한국 시간 9 · 12 · 15 · 18 · 21시쯤 알림 (GitHub 지연 있을 수 있음)
+    - cron: '7 18 * * *'           # 한국 새벽 3시 · 알림 없이 상태 보관만 (ntfy 12시간 보관)
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['remind.py', '.github/workflows/remind.yml']
+    paths: ['remind.py', 'webpush.py', '.github/workflows/remind.yml']
 permissions:
   contents: read
 jobs:
@@ -14,4 +15,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - run: pip install --quiet cryptography
       - run: python3 remind.py
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}

@@ -427,9 +427,9 @@ def chk(id,txt,*notes,done=False,start=None):
 
 TODO=f'''
 <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle cx="18" cy="18" r="15.5" class="fg" id="todo-ring"/></svg><div><b id="todo-n">0/0</b><span>할 일</span></div></div>
-<div class="shi"><div class="shw">📲 <b>할 일 알림</b> · 체크 안 한 할 일을 하루 5번(9 · 12 · 15 · 18 · 21시) 폰으로 보내고, 여기서 체크하면 멈춤 · 온라인 체크인처럼 아직 못 하는 건 그때부터</div>
-<div class="shm">① <b>ntfy</b> 앱 설치 (<a class="lk" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">아이폰</a> · <a class="lk" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">안드로이드</a>) ② ＋ 눌러 아래 이름 구독 ③ 알림 허용 · 두 폰 다</div>
-<div class="kv"><div><span>구독할 이름</span><b class="mono copyable" data-ad="sgtrip-LCIViULKlZ3R5QgRDkdHxrDJ-alert" data-n="구독 이름">sgtrip-LCIViULKlZ3R5QgRDkdHxrDJ-alert</b></div></div></div>
+<div class="shi push"><div class="shw">📲 <b>할 일 알림</b> · 체크 안 한 할 일을 하루 5번(9 · 12 · 15 · 18 · 21시) 폰 알림으로 · 여기서 체크하면 멈춤 · 온라인 체크인처럼 아직 못 하는 건 그때부터</div>
+<div class="shm" id="push-s">앱 설치 없이 이 사이트가 직접 보냄 · 두 폰 다 켜기</div>
+<button class="pushb" type="button" id="push-b">🔔 이 폰에서 알림 받기</button></div>
 <h3 class="sec">📌 지금</h3>
 <ul class="checks" data-l="todo">
 {chk('t1','국제운전면허증 수령','10/26 신청 · 발급 완료 · 회사(DX팀)로 등기 · 11/2~11/9경 도착 · 발송 당일 문자','둘 다 운전 시 둘 다 · 종이 원본 지참')}
@@ -1371,6 +1371,7 @@ main{max-width:640px;margin:0 auto;padding:0 0 calc(76px + env(safe-area-inset-b
 .bfold{display:block;width:100%;text-align:left;border:1px dashed var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:6px 0 0;font:700 13.5px var(--f)}
 .bfold small{font-weight:500;color:var(--mut)}
 .shi .shm .lk{margin-right:10px;display:inline-block}
+.pushb{justify-self:start;border:0;background:var(--night);color:#fff;border-radius:999px;padding:9px 16px;font:700 13.5px var(--f);margin:2px 0 8px}
 .vjw{display:grid;gap:10px}
 .vjwf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .vjwf input{min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:16px var(--f)}
@@ -2150,6 +2151,25 @@ JS = r'''
     lk.addEventListener('click',function(){ls.del('sg-vjw');q.innerHTML='';q.hidden=true;f.hidden=false;lk.hidden=true;flash('🔒 잠금')});
     var sv=ls.get('sg-vjw');if(sv)open_(sv,true)})();
 
+  /* 📲 할 일 알림 · 웹 푸시 구독 (구독 정보 → ntfy v:4 · GitHub Actions remind.py가 보냄) */
+  (function(){var K='BIFPBZe2ntsdH0uI8q1vxp4Bz1ZtdGfA79a4rSZhJkJG24s2Be1E9T6R2uZMhUT_WCQdNbCwmQDbBSG2wOtTGqE',bt=$('#push-b'),st=$('#push-s');if(!bt)return;
+    var ok=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+    var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),sa=(navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+    function u8(b){b=b.replace(/-/g,'+').replace(/_/g,'/');var x=atob(b+'==='.slice((b.length+3)%4)),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u}
+    function pid(){var id=ls.get('sg-push-id');if(!id){id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);ls.set('sg-push-id',id)}return id}
+    function pub(sub,force){var id=pid(),t=ls.get('sg-push-t');if(!t||force){t=Date.now().toString(36);ls.set('sg-push-t',t)}var m={};m[id]=[sub.toJSON(),t,ios?'iPhone':(/Android/.test(navigator.userAgent)?'Android':'기타')];
+      var body=JSON.stringify({v:4,s:m}),last=ls.get('sg-push-pub')||'',at=+(ls.get('sg-push-at')||0);if(!force&&body===last&&Date.now()-at<3*3600e3)return;
+      fetch(NT,{method:'POST',body:body}).then(function(r){if(r.ok){ls.set('sg-push-pub',body);ls.set('sg-push-at',String(Date.now()))}}).catch(function(){})}
+    function on(){bt.hidden=true;st.innerHTML='🔔 <b>이 폰은 알림 받는 중</b> · 끄려면 폰 설정에서 이 사이트 알림 끄기'}
+    function why(){if(!ok&&ios&&!sa)return '아이폰은 <b>공유 → 홈 화면에 추가</b>한 뒤, 홈 화면 아이콘으로 열어서 눌러야 해요';if(!ok)return '이 브라우저는 웹 알림을 지원하지 않아요 · 크롬이나 사파리(홈 화면 추가)로';return ''}
+    if(!ok){st.innerHTML=why();bt.hidden=!(ios&&!sa)?true:false;bt.textContent='📌 홈 화면에 추가하는 법';bt.onclick=function(){flash('사파리 아래 공유 버튼 → 홈 화면에 추가 → 홈 화면 아이콘으로 열기',4000)};return}
+    navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(sub){if(sub&&Notification.permission==='granted'){on();pub(sub)}})}).catch(function(){});
+    bt.addEventListener('click',function(){bt.disabled=true;
+      Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('denied');return navigator.serviceWorker.ready}).then(function(reg){
+        return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(K)})}).then(function(sub){pub(sub,true);on();
+          reg.showNotification('🔔 알림 켜짐',{body:'남은 할 일을 9 · 12 · 15 · 18 · 21시에 알려 드려요',icon:'./icon-192.png',badge:'./icon-192.png',tag:'push-on'});buzz(12)})
+      }).catch(function(e){bt.disabled=false;flash(String(e&&e.message)==='denied'?'알림이 차단돼 있어요 · 폰 설정에서 이 사이트 알림 허용':'알림 켜기 실패 · 다시 눌러 보세요',3500)})})})();
+
   /* 복사 버튼들 */
   $$('[data-ad]').forEach(function(b){b.addEventListener('click',function(){cp(b.dataset.ad,b.dataset.n)})});
   $$('[data-cp]').forEach(function(b){b.addEventListener('click',function(){cp(b.dataset.cp)})});
@@ -2284,6 +2304,8 @@ JS = r'''
 
   var _showView=showView;
   /* 시작 뷰 + 뒤로가기 */
+  var hv=(location.hash||'').slice(1);if(VIEWS.indexOf(hv)>=0)cur=hv;
+  window.addEventListener('hashchange',function(){var h=(location.hash||'').slice(1);if(VIEWS.indexOf(h)>=0&&h!==cur)showView(h)});
   restoring=true;showView(VIEWS.indexOf(cur)>=0?cur:'day');restoring=false;snowSet();
   try{history.replaceState({sg:'root'},'');history.pushState({sg:'nav',v:cur,s:subs[cur]||null,d:curDay,a:ls.get('sg-food')||0},'')}catch(e){}
   var exitArmed=false,exitT;
@@ -2386,6 +2408,10 @@ SW = r'''const V='sg-'+'%VER%';const IMG='sg-img2',FONT='sg-font';
 const CORE=['./','./index.html','./app.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./bus.jpg','./icn_t1_atm.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sg-')&&k!==V&&k!==IMG&&k!==FONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={title:'삿포로 여행',body:e.data?e.data.text():''}}
+  e.waitUntil(self.registration.showNotification(d.title||'삿포로 여행',{body:d.body||'',icon:'./icon-192.png',badge:'./icon-192.png',tag:d.tag||'todo',renotify:true,data:{url:d.url||'./'}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL((e.notification.data&&e.notification.data.url)||'./',self.registration.scope).href;
+  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(ws=>{for(const w of ws){if(w.url.startsWith(self.registration.scope)&&'focus' in w){w.navigate&&w.navigate(u).catch(()=>{});return w.focus()}}return clients.openWindow(u)}))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(u.origin===location.origin){
     if(r.mode==='navigate'||u.pathname.endsWith('/index.html')||u.pathname.endsWith('/')){

@@ -617,7 +617,8 @@ SET='''
 <h3 class="sec">🌙 다크 모드</h3>
 <div class="form"><div class="btns" id="theme"><button data-t="light">끄기</button><button data-t="dark">켜기</button><button data-t="auto">폰 설정 따름</button></div><div class="st">기본은 끄기(밝은 화면) · 폰 설정 따름 = 폰이 다크모드면 어둡게</div></div>
 <h3 class="sec">📴 오프라인</h3>
-<div class="form"><div class="st" id="off-st">앱 화면·글은 자동 저장됨 · 사진 저장 확인 중…</div><div class="st">자동 저장: 앱을 열 때 · 인터넷이 다시 연결될 때 · 앱으로 돌아올 때 알아서 받음 (누를 것 없음) · 카드 대표 사진 + 일정 사진은 미리, 상세 사진은 한 번 열어본 것부터 저장</div></div>
+<div class="form"><div class="st" id="off-st">앱 화면·글은 자동 저장됨 · 사진 저장 확인 중…</div><div class="st">자동 저장: 앱을 열 때 · 인터넷이 다시 연결될 때 · 앱으로 돌아올 때 알아서 받음 (누를 것 없음) · 카드 대표 사진 + 일정 사진은 미리, 상세 사진은 한 번 열어본 것부터 저장</div>
+<div class="btns"><button id="off-all" class="pri">📥 상세 사진까지 전부 저장</button></div><div class="st" id="off-all-st">맛집 · 쇼핑 · 볼거리 카드 안 사진, 살 것 목록 사진까지 약 1,000장 · 와이파이에서 한 번 · 몇 분 걸림 · 화면 켜 두기</div></div>
 <p class="hint">입력한 값·체크·도장은 이 폰 브라우저에만 저장되고 파일·깃허브에는 올라가지 않음</p>
 <p class="hint">장소 사진 · Wikimedia Commons (팝업에 원본 링크) · 버전 '''+VER+'''</p>
 '''
@@ -2320,15 +2321,29 @@ JS = r'''
 
   /* 오프라인 */
   var offb=$('#off'),VV=(document.documentElement.dataset.ver||'').replace(/^\d{4}(\d\d)(\d\d)-(\d\d)(\d\d)$/,'$1/$2 $3:$4');function offSet(){offb.hidden=navigator.onLine!==false;offb.textContent='오프라인 · '+VV+' 버전'}offSet();window.addEventListener('online',function(){offSet();warm()});window.addEventListener('offline',offSet);
-  function imgList(){var u=[];H.forEach(function(d){u.push(d.img)});$$('.ti img,.tk-img img,.fc img,.days button').forEach(function(el){var src=el.tagName==='IMG'?el.getAttribute('src'):(el.style.getPropertyValue('--im')||'').replace(/^url\(|\)$/g,'');if(src&&u.indexOf(src)<0)u.push(src)});$$('[data-f]').forEach(function(b){if(b.dataset.f){var w=wurl(b.dataset.f,960);if(u.indexOf(w)<0)u.push(w)}});return u}
-  var warming=false,warmTries=0,ost=$('#off-st');
-  function warm(force){if(warming||!window.caches||!window.isSecureContext)return;if(navigator.onLine===false){ost.textContent='오프라인 · 인터넷 연결되면 사진 저장';return}warming=true;
-    caches.open('sg-img2').then(function(c){var list=imgList(),done=0,miss=[];
+  function imgList(full){var u=[];H.forEach(function(d){u.push(d.img)});$$('.ti img,.tk-img img,.fc img,.days button').forEach(function(el){var src=el.tagName==='IMG'?el.getAttribute('src'):(el.style.getPropertyValue('--im')||'').replace(/^url\(|\)$/g,'');if(src&&u.indexOf(src)<0)u.push(src)});$$('[data-f]').forEach(function(b){if(b.dataset.f){var w=wurl(b.dataset.f,960);if(u.indexOf(w)<0)u.push(w)}});return full?imgFull(u):u}
+  function imgFull(u){var S={};u.forEach(function(x){S[x]=1});function add(x){if(!x||typeof x!=='string')return;x=x.trim();if(!/^(https?:|\.\/)/.test(x))return;if(x.indexOf('./')===0)x=new URL(x,location.href).href;S[x]=1}
+    $$('img').forEach(function(i){var a=i.getAttribute('src');if(a&&a.indexOf('data:')!==0)add(a);(i.dataset.alt||'').split('|').forEach(add)});
+    FOOD_DATA.forEach(function(d){(d.rp||[]).forEach(add);(d.ph||[]).forEach(function(p){if(p&&p.f){add(wurl(p.f,500));add(wurl(p.f,960))}})});
+    ['./icn_t1_atm.jpg','./bus.jpg'].forEach(add);return Object.keys(S)}
+  var warming=false,warmFull=false,warmTries=0,ost=$('#off-st');
+  function warm(force,full){if(warming||!window.caches||!window.isSecureContext)return;var as=$('#off-all-st'),ab=$('#off-all');
+    function say(t){ost.textContent=t;if(full&&as)as.textContent=t}
+    if(navigator.onLine===false){say('오프라인 · 인터넷 연결되면 사진 저장');return}warming=true;if(full&&ab)ab.disabled=true;
+    caches.open('sg-img2').then(function(c){var list=imgList(full),done=0,fail=0,miss=[];if(full&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
       return Promise.all(list.map(function(u){return c.match(u).then(function(r){if(r)done++;else miss.push(u)})})).then(function(){
-        ost.textContent=miss.length?'사진 '+done+'/'+list.length+' 저장됨 · 받는 중…':'✅ 오프라인 준비 완료 · 사진 '+done+'/'+list.length+' · 앱 '+VV+' 버전';
-        var i=0;function next(){if(i>=miss.length){warming=false;var left=list.length-done;ost.textContent=(left?'사진 '+done+'/'+list.length+' 저장됨 · 나머지 잠시 후 자동으로 다시 받음':'✅ 오프라인 준비 완료 · 사진 '+done+'/'+list.length+' · 앱 '+VV+' 버전');if(left&&warmTries++<10)setTimeout(function(){warm()},60000);return}
-          var u=miss[i++];var wm=u.indexOf('upload.wikimedia.org')>0;fetch(u,{mode:wm?'cors':'no-cors',referrerPolicy:'no-referrer',credentials:'omit'}).then(function(r){if(r.ok||r.type==='opaque'){done++;return c.put(u,r)}}).catch(function(){}).then(function(){ost.textContent='사진 '+done+'/'+list.length+' 저장 중…';setTimeout(next,force?150:350)})}
-        next()})}).catch(function(){warming=false;ost.textContent='사진 저장 불가 (브라우저 미지원)'})}
+        say(miss.length?'사진 '+done+'/'+list.length+' 저장됨 · 받는 중…':'✅ 오프라인 준비 완료 · 사진 '+done+'/'+list.length+' · 앱 '+VV+' 버전');
+        var i=0,live=full?4:1,quota=false;
+        function fin(){warming=false;if(full&&ab)ab.disabled=false;var left=list.length-done;
+          say(quota?'⚠️ 폰 저장 공간 한도 · 사진 '+done+'/'+list.length+'까지 저장 · 폰 저장 공간을 비우고 다시 누르면 이어서':left?'사진 '+done+'/'+list.length+' 저장됨 · '+left+'장은 사이트가 막아 둔 사진 (인터넷 될 때만 보임)':'✅ 오프라인 준비 완료 · 사진 '+done+'/'+list.length+' · 앱 '+VV+' 버전');
+          if(full){ls.set('sg-off-all',new Date().toISOString().slice(5,16).replace('T',' '));if(!left)flash('📥 전부 저장 완료 · 이제 인터넷 없이도 다 보여요',3000)}
+          else if(left&&warmTries++<10)setTimeout(function(){warm()},60000);if(!full&&warmFull){warmFull=false;setTimeout(function(){warm(true,true)},300)}}
+        function next(){if(i>=miss.length){if(--live===0)fin();return}
+          var u=miss[i++];var wm=u.indexOf('upload.wikimedia.org')>0,same=u.indexOf(location.origin)===0;
+          fetch(u,{mode:same?'same-origin':(wm?'cors':'no-cors'),referrerPolicy:'no-referrer',credentials:'omit'}).then(function(r){if(r.ok||r.type==='opaque')return c.put(u,r).then(function(){done++});fail++}).catch(function(e){fail++;var m=String(e&&(e.name||e.message)||e);if(/Quota/i.test(m)){quota=true;i=miss.length}if(full&&!window._offErr)window._offErr=m}).then(function(){say('사진 '+done+'/'+list.length+' 저장 중…'+(full?' · 화면 켜 두기':''));setTimeout(next,full?0:(force?150:350))})}
+        if(!miss.length){live=0;fin();return}for(var k=0;k<live;k++)next()})}).catch(function(){warming=false;if(full&&ab)ab.disabled=false;say('사진 저장 불가 (브라우저 미지원)')})}
+  (function(){var ab=$('#off-all'),as=$('#off-all-st');if(!ab)return;var last=ls.get('sg-off-all');if(last&&as)as.textContent='마지막 전부 저장 '+last+' · 다시 누르면 빠진 것만 받음';
+    ab.addEventListener('click',function(){if(navigator.onLine===false){flash('인터넷 연결된 곳에서 눌러 주세요');return}buzz(8);if(warming){warmFull=true;ab.disabled=true;if(as)as.textContent='대표 사진 저장 끝나면 바로 이어서 시작 · 화면 켜 두기';return}warm(true,true)})})();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)warm()});
   if('requestIdleCallback' in window)requestIdleCallback(function(){warm()},{timeout:4000});else setTimeout(warm,2500);
@@ -2405,7 +2420,7 @@ MANIFEST={"name":"삿포로 여행","short_name":"삿포로","description":"2026
  "icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png"},{"src":"./icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 
 SW = r'''const V='sg-'+'%VER%';const IMG='sg-img2',FONT='sg-font';
-const CORE=['./','./index.html','./app.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./bus.jpg','./icn_t1_atm.jpg'];
+const CORE=['./','./index.html','./app.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./apple-touch-icon.png','./bus.jpg','./icn_t1_atm.jpg'%BUYIMG%];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sg-')&&k!==V&&k!==IMG&&k!==FONT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={title:'삿포로 여행',body:e.data?e.data.text():''}}
@@ -2422,7 +2437,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){
     e.respondWith(caches.open(FONT).then(async c=>{const h=await c.match(r);const n=fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}).catch(()=>h);return h||n}));return}
 });
-'''.replace('%VER%',VER)
+'''.replace('%VER%',VER).replace('%BUYIMG%',''.join(",'./"+b['img']+"'" for b in BUY if b.get('img')))
 
 open(os.path.join(OUT,'index.html'),'w',encoding='utf-8').write(PAGE)
 open(os.path.join(OUT,'app.webmanifest'),'w',encoding='utf-8').write(json.dumps(MANIFEST,ensure_ascii=False,indent=1))

@@ -617,8 +617,8 @@ SET='''
 <h3 class="sec">🌙 다크 모드</h3>
 <div class="form"><div class="btns" id="theme"><button data-t="light">끄기</button><button data-t="dark">켜기</button><button data-t="auto">폰 설정 따름</button></div><div class="st">기본은 끄기(밝은 화면) · 폰 설정 따름 = 폰이 다크모드면 어둡게</div></div>
 <h3 class="sec">📴 오프라인</h3>
-<div class="form"><div class="st" id="off-st">앱 화면·글은 자동 저장됨 · 사진 저장 확인 중…</div><div class="st">자동 저장: 앱을 열 때 · 인터넷이 다시 연결될 때 · 앱으로 돌아올 때 알아서 받음 (누를 것 없음) · 카드 대표 사진 + 일정 사진은 미리, 상세 사진은 한 번 열어본 것부터 저장</div>
-<div class="btns"><button id="off-all" class="pri">📥 상세 사진까지 전부 저장</button></div><div class="st" id="off-all-st">맛집 · 쇼핑 · 볼거리 카드 안 사진, 살 것 목록 사진까지 약 1,000장 · 와이파이에서 한 번 · 몇 분 걸림 · 화면 켜 두기</div></div>
+<div class="form"><div class="st" id="off-st">앱 화면·글은 자동 저장됨 · 사진 저장 확인 중…</div><div class="st">자동 저장: 앱을 열 때 · 인터넷이 다시 연결될 때 · 앱으로 돌아올 때 알아서 받음 (누를 것 없음) · 카드 대표 사진 + 카드 안 상세 사진 + 살 것 사진까지 전부 · 이미 받은 건 건너뜀</div>
+<div class="btns"><button id="off-all" class="pri">📥 지금 바로 전부 저장</button></div><div class="st" id="off-all-st">자동으로 받는 중이면 누를 필요 없음 · 약 1,170장 · 처음 한 번은 몇 분 걸림 · 그동안 화면 켜 두기</div></div>
 <p class="hint">입력한 값·체크·도장은 이 폰 브라우저에만 저장되고 파일·깃허브에는 올라가지 않음</p>
 <p class="hint">장소 사진 · Wikimedia Commons (팝업에 원본 링크) · 버전 '''+VER+'''</p>
 '''
@@ -2327,23 +2327,23 @@ JS = r'''
     FOOD_DATA.forEach(function(d){(d.rp||[]).forEach(add);(d.ph||[]).forEach(function(p){if(p&&p.f){add(wurl(p.f,500));add(wurl(p.f,960))}})});
     ['./icn_t1_atm.jpg','./bus.jpg'].forEach(add);return Object.keys(S)}
   var warming=false,warmFull=false,warmTries=0,ost=$('#off-st');
-  function warm(force,full){if(warming||!window.caches||!window.isSecureContext)return;var as=$('#off-all-st'),ab=$('#off-all');
+  function warm(force,full){full=full!==false;if(warming||!window.caches||!window.isSecureContext)return;var as=$('#off-all-st'),ab=$('#off-all');
     function say(t){ost.textContent=t;if(full&&as)as.textContent=t}
     if(navigator.onLine===false){say('오프라인 · 인터넷 연결되면 사진 저장');return}warming=true;if(full&&ab)ab.disabled=true;
     caches.open('sg-img2').then(function(c){var list=imgList(full),done=0,fail=0,miss=[];if(full&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
       return Promise.all(list.map(function(u){return c.match(u).then(function(r){if(r)done++;else miss.push(u)})})).then(function(){
         say(miss.length?'사진 '+done+'/'+list.length+' 저장됨 · 받는 중…':'✅ 오프라인 준비 완료 · 사진 '+done+'/'+list.length+' · 앱 '+VV+' 버전');
-        var i=0,live=full?4:1,quota=false;
+        var i=0,live=full?3:1,quota=false;
         function fin(){warming=false;if(full&&ab)ab.disabled=false;var left=list.length-done;
           say(quota?'⚠️ 폰 저장 공간 한도 · 사진 '+done+'/'+list.length+'까지 저장 · 폰 저장 공간을 비우고 다시 누르면 이어서':left?'사진 '+done+'/'+list.length+' 저장됨 · '+left+'장은 사이트가 막아 둔 사진 (인터넷 될 때만 보임)':'✅ 오프라인 준비 완료 · 사진 '+done+'/'+list.length+' · 앱 '+VV+' 버전');
-          if(full){ls.set('sg-off-all',new Date().toISOString().slice(5,16).replace('T',' '));if(!left)flash('📥 전부 저장 완료 · 이제 인터넷 없이도 다 보여요',3000)}
-          else if(left&&warmTries++<10)setTimeout(function(){warm()},60000);if(!full&&warmFull){warmFull=false;setTimeout(function(){warm(true,true)},300)}}
+          ls.set('sg-off-all',new Date().toISOString().slice(5,16).replace('T',' '));if(!left&&miss.length)flash('📥 사진 전부 저장 완료 · 이제 인터넷 없이도 다 보여요',3000);
+          if(left&&!quota&&warmTries++<10)setTimeout(function(){warm()},60000)}
         function next(){if(i>=miss.length){if(--live===0)fin();return}
           var u=miss[i++];var wm=u.indexOf('upload.wikimedia.org')>0,same=u.indexOf(location.origin)===0;
           fetch(u,{mode:same?'same-origin':(wm?'cors':'no-cors'),referrerPolicy:'no-referrer',credentials:'omit'}).then(function(r){if(r.ok||r.type==='opaque')return c.put(u,r).then(function(){done++});fail++}).catch(function(e){fail++;var m=String(e&&(e.name||e.message)||e);if(/Quota/i.test(m)){quota=true;i=miss.length}if(full&&!window._offErr)window._offErr=m}).then(function(){say('사진 '+done+'/'+list.length+' 저장 중…'+(full?' · 화면 켜 두기':''));setTimeout(next,full?0:(force?150:350))})}
         if(!miss.length){live=0;fin();return}for(var k=0;k<live;k++)next()})}).catch(function(){warming=false;if(full&&ab)ab.disabled=false;say('사진 저장 불가 (브라우저 미지원)')})}
   (function(){var ab=$('#off-all'),as=$('#off-all-st');if(!ab)return;var last=ls.get('sg-off-all');if(last&&as)as.textContent='마지막 전부 저장 '+last+' · 다시 누르면 빠진 것만 받음';
-    ab.addEventListener('click',function(){if(navigator.onLine===false){flash('인터넷 연결된 곳에서 눌러 주세요');return}buzz(8);if(warming){warmFull=true;ab.disabled=true;if(as)as.textContent='대표 사진 저장 끝나면 바로 이어서 시작 · 화면 켜 두기';return}warm(true,true)})})();
+    ab.addEventListener('click',function(){if(navigator.onLine===false){flash('인터넷 연결된 곳에서 눌러 주세요');return}buzz(8);if(warming){flash('이미 받는 중 · 화면 켜 두기');return}warmTries=0;warm(true,true)})})();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)warm()});
   if('requestIdleCallback' in window)requestIdleCallback(function(){warm()},{timeout:4000});else setTimeout(warm,2500);

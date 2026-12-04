@@ -9,6 +9,7 @@ def esc(t): return html.escape(t, quote=True)
 
 # 🔔 알림 — 사이트 바뀔 때마다 맨 위에 한 줄 추가 (최신이 위)
 NEWS=[  # (날짜, 내용, 탭/서브, 바로가기 대상) · 대상 = 카드 이름 | 'd2:일정 제목 일부' | 'sec:섹션 제목 일부' | ''
+ ('12/4','🌙 맛집 탭에 「22시 이후」 칩 · 밤 10시 넘어서 갈 수 있는 22곳만 보기','day/food',''),
  ('12/4','🍨 맛집 추가 · 파르페테리아 miL (금토 새벽 2시 · 호텔 도보 3분)','day/food','파르페테리아 miL'),
  ('12/3','🌙 맛집 추가 · 스스키노 자정 넘어서까지 10곳 (폿포 플러스 04시 · 시라이 06시 · 레몬 05시 · 아사가에리 06시 등)','day/food','sec:🌙 자정 넘어서까지'),
  ('11/30','🛒 쇼핑 탭에 편의점 · 돈키호테 살 것 목록 + 후기로 고른 추천 68개 · 직접 추가 · 둘이 같이 보임','day/shop','sec:🏪 편의점 살 것'),
@@ -979,8 +980,18 @@ def hours_line(ht):
     if o<=14*60 and c>=17*60: return f'<div class="fch">🕐 {esc(hrs)}{esc(offs)}</div><div class="fch2"><span class="brk no">브레이크 없음</span></div>'
     return f'<div class="fch fchl">🕐 {esc(hrs)}{esc(offs)}</div>'
 
+def late_ok(ht):
+    """영업시간 문자열에서 가장 늦은 마감이 23:30 이후면 True (새벽 0~6시는 다음 날로 계산)"""
+    best = 0
+    for a, b, c, d in re.findall(r'[–~-]\s*(\d{1,2}):(\d{2})|(?:금토|토|금)\s*(\d{1,2}):(\d{2})', ht or ''):
+        h, m = (a, b) if a else (c, d)
+        v = int(h) + int(m) / 60
+        if v < 7: v += 24
+        best = max(best, v)
+    return best >= 23.5
+
 def food_html():
-    out=['<div class="achips">'+''.join(f'<button data-a="{i}" aria-pressed="{"true" if i==0 else "false"}">{esc(a[0])}</button>' for i,a in enumerate(FOOD))+'</div>'+'<div class="kchips" role="group" aria-label="종류"><button data-kf="" class="k-all" aria-pressed="true">전체</button>'+''.join(f'<button data-kf="{k}" class="k-{k}" aria-pressed="false">{l}</button>' for k,l in KINDLBL.items())+'</div>']
+    out=['<div class="achips">'+''.join(f'<button data-a="{i}" aria-pressed="{"true" if i==0 else "false"}">{esc(a[0])}</button>' for i,a in enumerate(FOOD))+'</div>'+'<div class="kchips" role="group" aria-label="종류"><button data-kf="" class="k-all" aria-pressed="true">전체</button>'+''.join(f'<button data-kf="{k}" class="k-{k}" aria-pressed="false">{l}</button>' for k,l in KINDLBL.items())+'<button data-kf="late" class="k-late" aria-pressed="false">🌙 22시 이후</button></div>']
     data=[]
     used_all=set()
     for i,(area,sub,slots) in enumerate(FOOD):
@@ -1025,7 +1036,8 @@ def food_html():
                     img=f'<img src="{esc(thumb(f))}" loading="lazy" alt="" onerror="this.hidden=true">' if f else ''
                 gl=('<div class="fcg">'+(f'<span class="tb">타베로그 {tb[0]:.2f}'+(f' ({tb[1]:,})' if tb[1] else '')+'</span>' if tb else '')+(f'<small>구글 {g[0]:.1f} ({g[1]:,})</small>' if g else '')+'</div>') if (g or tb) else ''
                 kd='drink' if n in DRINK else ('sweet' if n in SWEET else 'meal')
-                out.append(f'<button class="fc k-{kd}{" closed" if x else ""}{" real" if rp else ""}" data-i="{idx}" data-k="{kd}"><div class="fci">{img}<div class="fcb">{badge}{xx}</div><span class="ktag">{KINDLBL[kd]}</span><div class="fcn3">참고 사진</div><div class="fcn2">{len(rp) if rp else len(photos)}장</div></div><div class="fcn">{esc(n)}</div>{gl}<div class="fcm">{esc(cat)}</div>{hours_line(ht)}</button>')
+                late=late_ok(ht)
+                out.append(f'<button class="fc k-{kd}{" closed" if x else ""}{" real" if rp else ""}" data-i="{idx}" data-k="{kd}"{' data-late="1"' if late else ''}><div class="fci">{img}<div class="fcb">{badge}{xx}</div><span class="ktag">{KINDLBL[kd]}</span><div class="fcn3">참고 사진</div><div class="fcn2">{len(rp) if rp else len(photos)}장</div></div><div class="fcn">{esc(n)}</div>{gl}<div class="fcm">{esc(cat)}</div>{hours_line(ht)}</button>')
             out.append('</div>')
         out.append('</div>')
     out.append('<p class="hint">선정 기준 = 타베로그(食べログ) 점수 · 3.5↑ 상위 10%, 4.0↑ 상위 0.2% · 한 끼 인당 2만엔 이상은 제외 · 구글 평점은 참고용 · 2026-10-28 기준 · 지역맛집 = 여행객이 가장 많이 찾는 그 지역 대표 맛집 · 🚗 = 렌터카로 가기 좋은 곳(호텔·동선 기준 거리) · 미슐랭 ★ = 홋카이도 가이드 2017 특별판(최신판, 이후 발행 없음) · 빕 = 빕구르망 · 사진은 전부 그 식당의 실제 요리 사진(타베로그 料理 탭) · 카드를 누르면 사진 더보기·대표 메뉴·시간·팁·타베로그/구글 링크</p>')
@@ -1916,7 +1928,9 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .kchips button{border:1.5px solid var(--k);background:var(--kb);color:var(--k);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .kchips button[aria-pressed="true"]{background:var(--k);color:#fff;animation:chip .32s cubic-bezier(.3,1.6,.5,1)}
 .fa[data-kf] .fc[data-k]{display:none}
-.fa[data-kf="meal"] .fc[data-k="meal"],.fa[data-kf="drink"] .fc[data-k="drink"],.fa[data-kf="sweet"] .fc[data-k="sweet"]{display:flex}
+.fa[data-kf="meal"] .fc[data-k="meal"],.fa[data-kf="drink"] .fc[data-k="drink"],.fa[data-kf="sweet"] .fc[data-k="sweet"],.fa[data-kf="late"] .fc[data-late]{display:flex}
+.kchips .k-late{--k:#5b4bb7;--kb:#efeafe}
+.kchips{flex-wrap:wrap}
 .fa .kempty{display:none}
 @media (prefers-reduced-motion:reduce){html.io .fgrid .fc{opacity:1}html.io .fgrid .fc.in{animation:none}.fc .fci::after{display:none}.fc .fci::before{transform:none}}
 .fgrid .fc:nth-child(2){animation-delay:.04s}.fgrid .fc:nth-child(3){animation-delay:.08s}.fgrid .fc:nth-child(4){animation-delay:.12s}.fgrid .fc:nth-child(5){animation-delay:.16s}.fgrid .fc:nth-child(6){animation-delay:.2s}.fgrid .fc:nth-child(n+7){animation-delay:.24s}
@@ -2277,7 +2291,7 @@ JS = r'''
     setTimeout(function(){$$('.fgrid .fc').forEach(function(c){var r=c.getBoundingClientRect();if(r.height&&r.top<innerHeight&&r.bottom>0&&!c.classList.contains('in'))c.classList.add('in')})},2500)})();
   (function(){var cur='';function apply(){$$('.kchips button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.kf===cur?'true':'false')});
       $$('.fa').forEach(function(f){if(cur)f.setAttribute('data-kf',cur);else f.removeAttribute('data-kf');
-        $$('.fgrid',f).forEach(function(g){var any=!cur||g.querySelector('.fc[data-k="'+cur+'"]');g.style.display=any?'':'none';var h=g.previousElementSibling;if(h&&h.matches('h3.sec'))h.style.display=any?'':'none'})})}
+        $$('.fgrid',f).forEach(function(g){var any=!cur||g.querySelector(cur==='late'?'.fc[data-late]':'.fc[data-k="'+cur+'"]');g.style.display=any?'':'none';var h=g.previousElementSibling;if(h&&h.matches('h3.sec'))h.style.display=any?'':'none'})})}
     $$('.kchips button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.kf;apply();buzz(6);window.scrollTo({top:Math.min(window.scrollY,$('.kchips').getBoundingClientRect().top+window.scrollY-120),behavior:'smooth'})})});apply()})();
   /* 일정 메모 접기 */
   (function(){function setup(){$$('.tl .sn').forEach(function(n){if(n._m)return;if(n.scrollHeight>n.clientHeight+3){n._m=1;var b=document.createElement('button');b.className='snm';b.type='button';b.textContent='더보기 ▾';n.after(b);function tg(e){e.stopPropagation();var o=n.classList.toggle('open');b.textContent=o?'접기 ▴':'더보기 ▾'}b.addEventListener('click',tg);n.addEventListener('click',tg)}})}
